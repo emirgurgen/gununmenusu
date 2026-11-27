@@ -22,6 +22,9 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".MonthlyActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+
         <receiver android:name=".AlarmReceiver" android:exported="false" />
 
         <receiver android:name=".BootReceiver" android:exported="true">

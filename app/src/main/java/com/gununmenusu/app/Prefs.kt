@@ -34,4 +34,7 @@ object Prefs {
 
     fun warnedMonth(c: Context): String = sp(c).getString("warned_ym", "") ?: ""
     fun setWarnedMonth(c: Context, v: String) = sp(c).edit().putString("warned_ym", v).apply()
+
+    fun introShown(c: Context) = sp(c).getBoolean("intro_shown", false)
+    fun setIntroShown(c: Context) = sp(c).edit().putBoolean("intro_shown", true).apply()
 }

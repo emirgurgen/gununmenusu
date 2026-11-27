@@ -3,191 +3,127 @@ package com.gununmenusu.app
 import android.Manifest
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.TimePickerDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.Gravity
-import android.view.ViewGroup
-import android.widget.Button
 import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
 import java.time.LocalDate
-import java.time.YearMonth
-import java.time.format.TextStyle
-import java.util.Locale
 
 class MainActivity : Activity() {
-    private lateinit var todayView: TextView
     private lateinit var monthsBox: LinearLayout
     private val PICK = 1
-
-    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
-    private fun fmt(min: Int) = String.format("%02d:%02d", min / 60, min % 60)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Notifier.ensureChannel(this)
+        setContentView(buildUi())
+        Scheduler.scheduleAll(this)
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 2)
+        } else {
+            maybeShowIntro()
         }
-        setContentView(buildUi())
-        Scheduler.scheduleAll(this)
-        refresh()
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        maybeShowIntro()
     }
 
     override fun onResume() {
         super.onResume()
-        if (::todayView.isInitialized) refresh()
+        if (::monthsBox.isInitialized) refresh()
     }
 
-    private fun label(text: String, size: Float, bold: Boolean = false, color: Int = Color.parseColor("#212529")): TextView =
-        TextView(this).apply {
-            this.text = text
-            textSize = size
-            setTextColor(color)
-            if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD)
-        }
-
-    private fun header(text: String): TextView =
-        label(text, 18f, true, Color.parseColor("#E8590C")).apply { setPadding(0, dp(24), 0, dp(8)) }
-
-    private fun buildUi(): ScrollView {
-        val ctx = this
-        val root = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(40), dp(20), dp(32))
-        }
-        root.addView(label("Günün Menüsü", 28f, true))
-
-        root.addView(header("Bugün"))
-        todayView = label("", 16f).apply { setLineSpacing(0f, 1.2f) }
-        root.addView(todayView)
-
-        root.addView(header("Menüler"))
-        root.addView(Button(ctx).apply {
-            text = "Menü dosyası yükle (.xlsx)"
-            setOnClickListener {
-                val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-                    addCategory(Intent.CATEGORY_OPENABLE)
-                    type = "*/*"
-                    putExtra(
-                        Intent.EXTRA_MIME_TYPES,
-                        arrayOf(
-                            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                            "application/octet-stream"
-                        )
-                    )
-                }
-                startActivityForResult(i, PICK)
-            }
-        })
-        monthsBox = LinearLayout(ctx).apply { orientation = LinearLayout.VERTICAL }
-        root.addView(monthsBox)
-
-        root.addView(header("Bildirim ayarları"))
-        for (m in Meals.ALL) {
-            val row = LinearLayout(ctx).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-            }
-            val timeBtn = Button(ctx).apply { text = fmt(Prefs.time(ctx, m)) }
-            val sw = Switch(ctx).apply {
-                text = Meals.name(m) + " bildirimi"
-                textSize = 16f
-                isChecked = Prefs.enabled(ctx, m)
-                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            }
-            timeBtn.isEnabled = sw.isChecked
-            sw.setOnCheckedChangeListener { _, checked ->
-                Prefs.setEnabled(ctx, m, checked)
-                timeBtn.isEnabled = checked
-                Scheduler.schedule(ctx, m)
-            }
-            timeBtn.setOnClickListener {
-                val cur = Prefs.time(ctx, m)
-                TimePickerDialog(ctx, { _, h, min ->
-                    Prefs.setTime(ctx, m, h * 60 + min)
-                    timeBtn.text = fmt(h * 60 + min)
-                    Scheduler.schedule(ctx, m)
-                }, cur / 60, cur % 60, true).show()
-            }
-            row.addView(sw)
-            row.addView(timeBtn)
-            root.addView(row)
-        }
-        root.addView(Switch(ctx).apply {
-            text = "Hafta sonu da bildirim al"
-            textSize = 16f
-            isChecked = Prefs.weekend(ctx)
-            setPadding(0, dp(12), 0, dp(12))
-            setOnCheckedChangeListener { _, checked ->
-                Prefs.setWeekend(ctx, checked)
-                Scheduler.scheduleAll(ctx)
-            }
-        })
-        root.addView(Button(ctx).apply {
-            text = "Test bildirimi gönder"
-            setOnClickListener { Notifier.show(ctx, 99, "Test bildirimi", "Bildirimler çalışıyor.") }
-        })
-        root.addView(label(
-            "Not: Bazı telefonlarda (Xiaomi, Huawei, Samsung vb.) bildirimlerin zamanında gelmesi için " +
-                "uygulamanın pil optimizasyonunu kapatman gerekebilir.",
-            13f, false, Color.GRAY
-        ).apply { setPadding(0, dp(16), 0, 0) })
-
-        return ScrollView(ctx).apply { addView(root) }
+    private fun maybeShowIntro() {
+        if (Prefs.introShown(this)) return
+        Prefs.setIntroShown(this)
+        AlertDialog.Builder(this)
+            .setTitle("En iyi deneyim için")
+            .setMessage("Bildirimlerin zamanında gelmesi için pil optimizasyonunu kapatın. Bu zorunlu değildir, istediğinizde Ayarlar'dan da yapabilirsiniz.")
+            .setPositiveButton("Ayarları aç") { _, _ -> openBatterySettings() }
+            .setNegativeButton("Şimdi değil", null)
+            .show()
     }
 
-    private fun monthName(ym: YearMonth) =
-        ym.month.getDisplayName(TextStyle.FULL, Locale("tr", "TR")) + " " + ym.year
+    private fun buildUi(): LinearLayout {
+        val root = pageRoot(this)
+
+        val gear = tv(this, "\u2699\uFE0E", 30f, Color.WHITE, false)
+        gear.setPadding(dp(10), 0, dp(4), 0)
+        gear.setOnClickListener { startActivity(Intent(this, SettingsActivity::class.java)) }
+        val today = LocalDate.now()
+        root.addView(headerBar(this, "Günün Menüsü", trDay(today) + " " + today.year, null, gear))
+
+        val content = contentBox(this)
+        content.addView(tile(this, "\uD83D\uDCC5", "Aylık Menü", "Ay ay menüye göz at", UiColors.GREEN) {
+            startActivity(Intent(this, MonthlyActivity::class.java))
+        })
+        content.addView(tile(this, "\uD83D\uDCE4", "Menü Yükle", "Yeni ayın .xlsx dosyasını ekle", UiColors.INDIGO) {
+            val i = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            i.addCategory(Intent.CATEGORY_OPENABLE)
+            i.type = "*/*"
+            i.putExtra(
+                Intent.EXTRA_MIME_TYPES,
+                arrayOf(
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "application/octet-stream"
+                )
+            )
+            startActivityForResult(i, PICK)
+        })
+
+        val head = tv(this, "Yüklü menüler", 17f, UiColors.ORANGE_DARK, true)
+        head.setPadding(dp(4), dp(8), 0, dp(10))
+        content.addView(head)
+        monthsBox = LinearLayout(this)
+        monthsBox.orientation = LinearLayout.VERTICAL
+        content.addView(monthsBox)
+
+        root.addView(scrollWith(this, content))
+        return root
+    }
 
     private fun refresh() {
-        val menus = MenuStore.load(this)
-        val today = menus[LocalDate.now()]
-        todayView.text = if (today == null) {
-            "Bugün için menü bulunamadı."
-        } else {
-            Meals.ALL.joinToString("\n\n") { m ->
-                val items = today.items(m)
-                Meals.name(m) + ": " + (if (items.isEmpty()) "-" else items.joinToString(", "))
-            }
-        }
-
         monthsBox.removeAllViews()
         val months = MenuStore.months(this)
         if (months.isEmpty()) {
-            monthsBox.addView(label("Henüz menü yüklenmedi.", 14f, false, Color.GRAY))
+            monthsBox.addView(tv(this, "Henüz menü yüklenmedi.", 14f, UiColors.GRAY, false))
+            return
         }
         for ((ym, count) in months) {
-            val row = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
+            val card = cardView(this)
+            card.orientation = LinearLayout.HORIZONTAL
+            card.gravity = Gravity.CENTER_VERTICAL
+
+            val info = LinearLayout(this)
+            info.orientation = LinearLayout.VERTICAL
+            info.layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
+            info.addView(tv(this, trMonth(ym), 17f, UiColors.DARK, true))
+            info.addView(tv(this, count.toString() + " günlük menü", 13f, UiColors.GRAY, false))
+            card.addView(info)
+
+            val del = tv(this, "Sil", 15f, UiColors.RED, true)
+            del.setPadding(dp(14), dp(8), dp(4), dp(8))
+            del.setOnClickListener {
+                AlertDialog.Builder(this)
+                    .setMessage(trMonth(ym) + " menüsü silinsin mi?")
+                    .setPositiveButton("Sil") { _, _ ->
+                        MenuStore.removeMonth(this, ym)
+                        refresh()
+                    }
+                    .setNegativeButton("Vazgeç", null)
+                    .show()
             }
-            row.addView(label("${monthName(ym)} • $count gün", 15f).apply {
-                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            })
-            row.addView(Button(this).apply {
-                text = "Sil"
-                setOnClickListener {
-                    AlertDialog.Builder(this@MainActivity)
-                        .setMessage("${monthName(ym)} menüsü silinsin mi?")
-                        .setPositiveButton("Sil") { _, _ ->
-                            MenuStore.removeMonth(this@MainActivity, ym)
-                            refresh()
-                        }
-                        .setNegativeButton("Vazgeç", null)
-                        .show()
-                }
-            })
-            monthsBox.addView(row)
+            card.addView(del)
+            monthsBox.addView(card)
         }
     }
 
@@ -212,7 +148,7 @@ class MainActivity : Activity() {
                     MenuStore.merge(this, result)
                     Scheduler.scheduleAll(this)
                     refresh()
-                    Toast.makeText(this, "${result.size} günlük menü yüklendi.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, result.size.toString() + " günlük menü yüklendi.", Toast.LENGTH_LONG).show()
                 }
             }
         }.start()
