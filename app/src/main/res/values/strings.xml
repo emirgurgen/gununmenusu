@@ -1,3 +1,60 @@
 <resources>
-    <string name="app_name">Günün Menüsü</string>
+    <string name="app_name">Daily Menu</string>
+    <string name="widget_desc">Shows today\'s menu</string>
+    <string name="widget_empty">No menu for today</string>
+
+    <string name="meal_s">Breakfast</string>
+    <string name="meal_o">Lunch</string>
+    <string name="meal_a">Dinner</string>
+
+    <string name="tile_monthly">Monthly Menu</string>
+    <string name="tile_monthly_sub">Browse the menu month by month</string>
+    <string name="tile_upload">Upload Menu</string>
+    <string name="tile_upload_sub">Add a menu file (xlsx, ods, docx, csv)</string>
+    <string name="loaded_menus">Loaded menus</string>
+    <string name="none_loaded">No menu has been uploaded yet.</string>
+    <string name="days_count">%1$d days</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_confirm">Delete the menu for %1$s?</string>
+
+    <string name="intro_title">For the best experience</string>
+    <string name="intro_msg">Please turn off battery optimization so notifications arrive on time. This is optional, and you can also do it later from Settings.</string>
+    <string name="intro_open">Open settings</string>
+    <string name="intro_later">Not now</string>
+
+    <string name="reading">Reading menu…</string>
+    <string name="err_read">Couldn\'t read the file.</string>
+    <string name="err_xls">Old .xls files aren\'t supported. Please save the file as .xlsx and try again.</string>
+    <string name="err_pdf">PDF files aren\'t supported. Please use xlsx, ods, docx or csv.</string>
+    <string name="err_format">Unsupported file format. Please use xlsx, ods, docx or csv.</string>
+    <string name="err_no_menu">No menu found in this file. Please check its layout.</string>
+    <string name="loaded_ok">%1$d days loaded.</string>
+
+    <string name="monthly_title">Monthly Menu</string>
+    <string name="no_menu_month">No menu has been uploaded for this month.</string>
+    <string name="today_badge">TODAY</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="section_notifications">Notifications</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="language">Language</string>
+    <string name="notif_hint">You can add as many notification times as you like for each meal.</string>
+    <string name="meal_notifs">%1$s notifications</string>
+    <string name="notif_n">Notification %1$d</string>
+    <string name="add_time">+ Add time</string>
+    <string name="weekend">Notifications on weekends</string>
+    <string name="test_btn">Send test notification</string>
+    <string name="test_title">Test notification</string>
+    <string name="test_text">Notifications are working.</string>
+    <string name="battery_btn">Open battery optimization settings</string>
+
+    <string name="channel_name">Menu notifications</string>
+    <string name="notif_title">Today\'s %1$s menu</string>
+    <string name="no_menu_title">No menu for this month</string>
+    <string name="no_menu_text">The menu for %1$s hasn\'t been uploaded yet. You can upload it in the app.</string>
 </resources>

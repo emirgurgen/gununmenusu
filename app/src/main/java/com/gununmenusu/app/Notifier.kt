@@ -12,8 +12,9 @@ object Notifier {
 
     fun ensureChannel(ctx: Context) {
         val nm = ctx.getSystemService(NotificationManager::class.java)
+        val name = LocaleHelper.wrap(ctx).getString(R.string.channel_name)
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, "Menü bildirimleri", NotificationManager.IMPORTANCE_DEFAULT)
+            NotificationChannel(CHANNEL, name, NotificationManager.IMPORTANCE_DEFAULT)
         )
     }
 

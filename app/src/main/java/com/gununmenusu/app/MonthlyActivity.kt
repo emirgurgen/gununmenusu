@@ -1,6 +1,5 @@
 package com.gununmenusu.app
 
-import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
@@ -11,7 +10,7 @@ import android.widget.TextView
 import java.time.LocalDate
 import java.time.YearMonth
 
-class MonthlyActivity : Activity() {
+class MonthlyActivity : BaseActivity() {
     private var ym: YearMonth = YearMonth.now()
     private lateinit var monthLabel: TextView
     private lateinit var list: LinearLayout
@@ -21,23 +20,29 @@ class MonthlyActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val root = pageRoot(this)
-        root.addView(headerBar(this, "Aylık Menü", null, backButton(this), null))
+        root.addView(headerBar(this, getString(R.string.monthly_title), null, backButton(this), null))
 
         // Ay seçici
         val nav = LinearLayout(this)
         nav.orientation = LinearLayout.HORIZONTAL
         nav.gravity = Gravity.CENTER_VERTICAL
-        nav.background = rounded(this, Color.WHITE, 0)
+        nav.background = rounded(this, UiColors.CARD, 0)
         nav.elevation = dp(2).toFloat()
         nav.setPadding(dp(8), dp(6), dp(8), dp(6))
 
-        val prev = tv(this, "\u2039", 34f, UiColors.ORANGE, true)
+        val prev = tv(this, "\u2039", 34f, UiColors.ACCENT, true)
         prev.setPadding(dp(18), 0, dp(18), dp(4))
-        prev.setOnClickListener { ym = ym.minusMonths(1); show() }
-        val next = tv(this, "\u203A", 34f, UiColors.ORANGE, true)
+        prev.setOnClickListener {
+            ym = ym.minusMonths(1)
+            show()
+        }
+        val next = tv(this, "\u203A", 34f, UiColors.ACCENT, true)
         next.setPadding(dp(18), 0, dp(18), dp(4))
-        next.setOnClickListener { ym = ym.plusMonths(1); show() }
-        monthLabel = tv(this, "", 18f, UiColors.DARK, true)
+        next.setOnClickListener {
+            ym = ym.plusMonths(1)
+            show()
+        }
+        monthLabel = tv(this, "", 18f, UiColors.TEXT, true)
         monthLabel.gravity = Gravity.CENTER
         monthLabel.layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
         nav.addView(prev)
@@ -53,13 +58,14 @@ class MonthlyActivity : Activity() {
     }
 
     private fun show() {
+        val loc = LocaleHelper.locale(this)
         val menus = MenuStore.load(this)
-        monthLabel.text = trMonth(ym)
+        monthLabel.text = fmtMonth(loc, ym)
         list.removeAllViews()
         todayCard = null
         val days = menus.entries.filter { YearMonth.from(it.key) == ym }.sortedBy { it.key }
         if (days.isEmpty()) {
-            val empty = tv(this, "Bu ay için menü yüklenmedi.", 16f, UiColors.GRAY, false)
+            val empty = tv(this, getString(R.string.no_menu_month), 16f, UiColors.SUBTEXT, false)
             empty.gravity = Gravity.CENTER
             empty.setPadding(0, dp(48), 0, 0)
             list.addView(empty)
@@ -74,6 +80,7 @@ class MonthlyActivity : Activity() {
     }
 
     private fun dayCard(d: LocalDate, m: DayMenu): LinearLayout {
+        val loc = LocaleHelper.locale(this)
         val isToday = d == LocalDate.now()
         val card = cardView(this)
         if (isToday) {
@@ -83,10 +90,10 @@ class MonthlyActivity : Activity() {
         val head = LinearLayout(this)
         head.orientation = LinearLayout.HORIZONTAL
         head.gravity = Gravity.CENTER_VERTICAL
-        head.addView(tv(this, trDay(d), 16f, UiColors.DARK, true))
+        head.addView(tv(this, fmtDay(loc, d), 16f, UiColors.TEXT, true))
         if (isToday) {
-            val pill = tv(this, "BUGÜN", 11f, Color.WHITE, true)
-            pill.background = rounded(this, UiColors.ORANGE, 8)
+            val pill = tv(this, getString(R.string.today_badge), 11f, Color.WHITE, true)
+            pill.background = rounded(this, UiColors.ACCENT, 8)
             pill.setPadding(dp(8), dp(2), dp(8), dp(2))
             val lp = LinearLayout.LayoutParams(WRAP, WRAP)
             lp.leftMargin = dp(10)
@@ -102,15 +109,15 @@ class MonthlyActivity : Activity() {
             row.orientation = LinearLayout.HORIZONTAL
             row.setPadding(0, dp(10), 0, 0)
 
-            val chip = tv(this, Meals.name(meal), 12f, Color.WHITE, true)
+            val chip = tv(this, Meals.name(this, meal), 12f, Color.WHITE, true)
             chip.gravity = Gravity.CENTER
             chip.background = rounded(this, UiColors.meal(meal), 8)
             chip.setPadding(dp(4), dp(3), dp(4), dp(3))
-            val clp = LinearLayout.LayoutParams(dp(64), WRAP)
+            val clp = LinearLayout.LayoutParams(dp(72), WRAP)
             clp.topMargin = dp(1)
             chip.layoutParams = clp
 
-            val txt = tv(this, items.joinToString(", "), 15f, UiColors.DARK, false)
+            val txt = tv(this, items.joinToString(", "), 15f, UiColors.TEXT, false)
             val tlp = LinearLayout.LayoutParams(0, WRAP, 1f)
             tlp.leftMargin = dp(10)
             txt.layoutParams = tlp

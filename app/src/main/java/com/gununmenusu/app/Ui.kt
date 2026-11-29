@@ -21,16 +21,26 @@ const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 
 object UiColors {
-    val ORANGE = Color.parseColor("#E8590C")
-    val ORANGE_DARK = Color.parseColor("#C2410C")
-    val BG = Color.parseColor("#FFF4E6")
-    val DARK = Color.parseColor("#212529")
-    val GRAY = Color.parseColor("#868E96")
-    val GREEN = Color.parseColor("#2F9E44")
-    val INDIGO = Color.parseColor("#5F3DC4")
-    val YELLOW = Color.parseColor("#F59F00")
-    val RED = Color.parseColor("#E03131")
-    val TODAY = Color.parseColor("#FFE8CC")
+    var dark = false
+
+    private fun pick(l: String, d: String): Int = Color.parseColor(if (dark) d else l)
+
+    val BG: Int get() = pick("#FFF4E6", "#14110F")
+    val CARD: Int get() = pick("#FFFFFF", "#26201B")
+    val TEXT: Int get() = pick("#212529", "#F1EDE9")
+    val SUBTEXT: Int get() = pick("#868E96", "#A39B93")
+    val TODAY: Int get() = pick("#FFE8CC", "#4A2A14")
+    val HEADER: Int get() = pick("#E8590C", "#9A3412")
+    val HEADER_DARK: Int get() = pick("#C2410C", "#7C2D12")
+    val ACCENT: Int get() = pick("#E8590C", "#F76707")
+    val ACCENT_TEXT: Int get() = pick("#C2410C", "#FFA94D")
+    val RED: Int get() = pick("#E03131", "#FF6B6B")
+    val GRAY_BTN: Int get() = pick("#868E96", "#5C534B")
+
+    val GREEN: Int = Color.parseColor("#2F9E44")
+    val INDIGO: Int = Color.parseColor("#5F3DC4")
+    val YELLOW: Int = Color.parseColor("#F59F00")
+    val ON_HEADER_SUB: Int = Color.parseColor("#FFE8CC")
 
     fun meal(m: String): Int = when (m) {
         "s" -> YELLOW
@@ -39,13 +49,18 @@ object UiColors {
     }
 }
 
-private val TR = Locale("tr", "TR")
+fun dialogTheme(): Int =
+    if (UiColors.dark) android.R.style.Theme_Material_Dialog_Alert
+    else android.R.style.Theme_Material_Light_Dialog_Alert
 
-fun trMonth(ym: YearMonth): String = ym.month.getDisplayName(TextStyle.FULL, TR) + " " + ym.year
+fun fmtMonth(l: Locale, ym: YearMonth): String =
+    ym.month.getDisplayName(TextStyle.FULL, l) + " " + ym.year
 
-fun trDay(d: LocalDate): String =
-    d.dayOfMonth.toString() + " " + d.month.getDisplayName(TextStyle.FULL, TR) + " " +
-        d.dayOfWeek.getDisplayName(TextStyle.FULL, TR)
+fun fmtDay(l: Locale, d: LocalDate): String {
+    val m = d.month.getDisplayName(TextStyle.FULL, l)
+    val w = d.dayOfWeek.getDisplayName(TextStyle.FULL, l)
+    return if (l.language == "tr") "${d.dayOfMonth} $m $w" else "$w, ${d.dayOfMonth} $m"
+}
 
 fun Context.dp(v: Int): Int = (v * resources.displayMetrics.density).toInt()
 
@@ -75,7 +90,7 @@ fun pageRoot(ctx: Context): LinearLayout {
 fun cardView(ctx: Context): LinearLayout {
     val c = LinearLayout(ctx)
     c.orientation = LinearLayout.VERTICAL
-    c.background = rounded(ctx, Color.WHITE, 16)
+    c.background = rounded(ctx, UiColors.CARD, 16)
     c.elevation = ctx.dp(3).toFloat()
     c.setPadding(ctx.dp(16), ctx.dp(14), ctx.dp(16), ctx.dp(14))
     val lp = LinearLayout.LayoutParams(MATCH, WRAP)
@@ -84,12 +99,18 @@ fun cardView(ctx: Context): LinearLayout {
     return c
 }
 
+fun sectionHeader(ctx: Context, text: String): TextView {
+    val h = tv(ctx, text, 17f, UiColors.ACCENT_TEXT, true)
+    h.setPadding(ctx.dp(4), ctx.dp(12), 0, ctx.dp(10))
+    return h
+}
+
 fun headerBar(act: Activity, title: String, subtitle: String?, left: View?, right: View?): LinearLayout {
-    act.window.statusBarColor = UiColors.ORANGE_DARK
+    act.window.statusBarColor = UiColors.HEADER_DARK
     val bar = LinearLayout(act)
     bar.orientation = LinearLayout.HORIZONTAL
     bar.gravity = Gravity.CENTER_VERTICAL
-    bar.setBackgroundColor(UiColors.ORANGE)
+    bar.setBackgroundColor(UiColors.HEADER)
     bar.setPadding(act.dp(16), act.dp(14), act.dp(16), act.dp(18))
     bar.elevation = act.dp(4).toFloat()
     if (left != null) bar.addView(left)
@@ -97,7 +118,7 @@ fun headerBar(act: Activity, title: String, subtitle: String?, left: View?, righ
     col.orientation = LinearLayout.VERTICAL
     col.layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
     col.addView(tv(act, title, 22f, Color.WHITE, true))
-    if (subtitle != null) col.addView(tv(act, subtitle, 13f, UiColors.TODAY, false))
+    if (subtitle != null) col.addView(tv(act, subtitle, 13f, UiColors.ON_HEADER_SUB, false))
     bar.addView(col)
     if (right != null) bar.addView(right)
     return bar

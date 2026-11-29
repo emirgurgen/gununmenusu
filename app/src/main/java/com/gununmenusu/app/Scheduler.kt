@@ -11,10 +11,15 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 object Scheduler {
-    private fun pending(ctx: Context, meal: String): PendingIntent {
-        val i = Intent(ctx, AlarmReceiver::class.java).putExtra("meal", meal)
+    /** Öğün + saat için benzersiz kod (dakika 0..1439 olduğundan çakışmaz). */
+    fun code(meal: String, minute: Int): Int = Meals.index(meal) * 2000 + minute
+
+    private fun pending(ctx: Context, meal: String, minute: Int): PendingIntent {
+        val i = Intent(ctx, AlarmReceiver::class.java)
+            .putExtra("meal", meal)
+            .putExtra("minute", minute)
         return PendingIntent.getBroadcast(
-            ctx, Meals.index(meal), i,
+            ctx, code(meal, minute), i,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
     }
@@ -23,15 +28,26 @@ object Scheduler {
         for (m in Meals.ALL) schedule(ctx, m)
     }
 
-    /** Bir öğün için bir sonraki bildirim alarmını kurar (kapalıysa alarmı iptal eder). */
+    /** Bir öğünün tüm alarmlarını baştan kurar (kapalıysa hepsini iptal eder). */
     fun schedule(ctx: Context, meal: String) {
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val pi = pending(ctx, meal)
-        am.cancel(pi)
-        if (!Prefs.enabled(ctx, meal)) return
+        for (mm in Prefs.scheduled(ctx, meal)) am.cancel(pending(ctx, meal, mm))
+        if (!Prefs.enabled(ctx, meal)) {
+            Prefs.setScheduled(ctx, meal, emptyList())
+            return
+        }
+        val times = Prefs.times(ctx, meal)
+        for (mm in times) scheduleOne(ctx, meal, mm)
+        Prefs.setScheduled(ctx, meal, times)
+    }
 
-        val minutes = Prefs.time(ctx, meal)
-        var t = LocalDate.now().atTime(minutes / 60, minutes % 60)
+    /** Tek bir saat için bir sonraki bildirimi kurar. */
+    fun scheduleOne(ctx: Context, meal: String, minute: Int) {
+        val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val pi = pending(ctx, meal, minute)
+        am.cancel(pi)
+
+        var t = LocalDate.now().atTime(minute / 60, minute % 60)
         if (!t.isAfter(LocalDateTime.now())) t = t.plusDays(1)
         if (!Prefs.weekend(ctx)) {
             while (t.dayOfWeek == DayOfWeek.SATURDAY || t.dayOfWeek == DayOfWeek.SUNDAY) t = t.plusDays(1)

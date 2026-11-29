@@ -6,19 +6,24 @@ import android.content.Intent
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
-import java.time.format.TextStyle
-import java.util.Locale
 
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         val meal = intent.getStringExtra("meal") ?: return
-        // Zinciri sürdür: ertesi gün için alarmı hemen kur
-        Scheduler.schedule(ctx, meal)
-        if (!Prefs.enabled(ctx, meal)) return
+        val minute = intent.getIntExtra("minute", -1)
+        if (minute < 0) return
+        // Ayar değişmişse (öğün kapalı veya bu saat silinmiş) bildirim gönderme, zinciri bitir
+        if (!Prefs.enabled(ctx, meal) || !Prefs.times(ctx, meal).contains(minute)) return
+
+        // Zinciri sürdür: ertesi gün için bu saati hemen kur
+        Scheduler.scheduleOne(ctx, meal, minute)
 
         val today = LocalDate.now()
         val weekend = today.dayOfWeek == DayOfWeek.SATURDAY || today.dayOfWeek == DayOfWeek.SUNDAY
         if (weekend && !Prefs.weekend(ctx)) return
+
+        val lc = LocaleHelper.wrap(ctx)
+        val loc = LocaleHelper.locale(ctx)
 
         val menus = MenuStore.load(ctx)
         val ym = YearMonth.from(today)
@@ -26,16 +31,19 @@ class AlarmReceiver : BroadcastReceiver() {
             // Bu ayın menüsü yüklenmemiş: ay başına bir kere uyar
             if (Prefs.warnedMonth(ctx) != ym.toString()) {
                 Prefs.setWarnedMonth(ctx, ym.toString())
-                val ad = ym.month.getDisplayName(TextStyle.FULL, Locale("tr", "TR")) + " " + ym.year
-                Notifier.show(ctx, 50, "Bu ayın menüsü yok", "$ad menüsü henüz yüklenmemiş. Uygulamadan yükleyebilirsin.")
+                Notifier.show(
+                    ctx, 50000,
+                    lc.getString(R.string.no_menu_title),
+                    lc.getString(R.string.no_menu_text, fmtMonth(loc, ym))
+                )
             }
             return
         }
         val items = menus[today]?.items(meal) ?: return
         if (items.isEmpty()) return
         Notifier.show(
-            ctx, Meals.index(meal),
-            "Bugünün ${Meals.name(meal).lowercase(Locale("tr", "TR"))} menüsü",
+            ctx, Scheduler.code(meal, minute),
+            lc.getString(R.string.notif_title, Meals.name(lc, meal).lowercase(loc)),
             items.joinToString(" • ")
         )
     }
@@ -44,5 +52,7 @@ class AlarmReceiver : BroadcastReceiver() {
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         Scheduler.scheduleAll(ctx)
+        WidgetUpdater.updateAll(ctx)
+        WidgetUpdater.scheduleMidnight(ctx)
     }
 }

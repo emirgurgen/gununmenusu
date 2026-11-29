@@ -1,14 +1,20 @@
 package com.gununmenusu.app
 
 import android.content.Context
+import android.content.res.Configuration
+import java.util.Locale
 
 object Meals {
     val ALL = listOf("s", "o", "a")
-    fun name(m: String) = when (m) {
-        "s" -> "Sabah"
-        "o" -> "Öğle"
-        else -> "Akşam"
-    }
+
+    fun name(ctx: Context, m: String): String = ctx.getString(
+        when (m) {
+            "s" -> R.string.meal_s
+            "o" -> R.string.meal_o
+            else -> R.string.meal_a
+        }
+    )
+
     fun index(m: String) = ALL.indexOf(m)
 }
 
@@ -18,16 +24,29 @@ object Prefs {
     fun enabled(c: Context, m: String) = sp(c).getBoolean("en_$m", true)
     fun setEnabled(c: Context, m: String, v: Boolean) = sp(c).edit().putBoolean("en_$m", v).apply()
 
-    /** Gün içindeki dakika (örn. 450 = 07:30) */
-    fun time(c: Context, m: String): Int = sp(c).getInt(
-        "t_$m",
-        when (m) {
-            "s" -> 7 * 60 + 30
-            "o" -> 12 * 60
-            else -> 18 * 60
-        }
-    )
-    fun setTime(c: Context, m: String, minutes: Int) = sp(c).edit().putInt("t_$m", minutes).apply()
+    private fun parse(s: String?): List<Int> =
+        s?.split(",")?.mapNotNull { it.trim().toIntOrNull() }?.filter { it in 0..1439 } ?: emptyList()
+
+    /** Varsayılan bildirim saati (gün içindeki dakika): sabah 07:00, öğle 10:00, akşam 18:00 */
+    fun defaultTime(m: String): Int = when (m) {
+        "s" -> 7 * 60
+        "o" -> 10 * 60
+        else -> 18 * 60
+    }
+
+    /** Bir öğün için tüm bildirim saatleri (dakika olarak, sıralı, en az bir tane). */
+    fun times(c: Context, m: String): List<Int> {
+        val l = parse(sp(c).getString("times_$m", null))
+        return if (l.isEmpty()) listOf(defaultTime(m)) else l.distinct().sorted()
+    }
+
+    fun setTimes(c: Context, m: String, list: List<Int>) =
+        sp(c).edit().putString("times_$m", list.distinct().sorted().joinToString(",")).apply()
+
+    /** Şu an kurulu alarmların saatleri (eskileri iptal edebilmek için). */
+    fun scheduled(c: Context, m: String): List<Int> = parse(sp(c).getString("sched_$m", null))
+    fun setScheduled(c: Context, m: String, list: List<Int>) =
+        sp(c).edit().putString("sched_$m", list.joinToString(",")).apply()
 
     fun weekend(c: Context) = sp(c).getBoolean("weekend", true)
     fun setWeekend(c: Context, v: Boolean) = sp(c).edit().putBoolean("weekend", v).apply()
@@ -37,4 +56,22 @@ object Prefs {
 
     fun introShown(c: Context) = sp(c).getBoolean("intro_shown", false)
     fun setIntroShown(c: Context) = sp(c).edit().putBoolean("intro_shown", true).apply()
+
+    /** "system", "light" veya "dark" */
+    fun theme(c: Context): String = sp(c).getString("theme", "system") ?: "system"
+    fun setTheme(c: Context, v: String) = sp(c).edit().putString("theme", v).apply()
+
+    /** "tr" veya "en". Kayıtlı değer yoksa cihaz dili Türkçe ise tr, değilse en. */
+    fun lang(c: Context): String {
+        val s = sp(c).getString("lang", null)
+        if (s != null) return s
+        return if (Locale.getDefault().language == "tr") "tr" else "en"
+    }
+    fun setLang(c: Context, v: String) = sp(c).edit().putString("lang", v).apply()
+
+    fun isDark(c: Context): Boolean = when (theme(c)) {
+        "dark" -> true
+        "light" -> false
+        else -> (c.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    }
 }
