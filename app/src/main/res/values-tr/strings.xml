@@ -57,4 +57,30 @@
     <string name="notif_title">Bugünün %1$s menüsü</string>
     <string name="no_menu_title">Bu ayın menüsü yok</string>
     <string name="no_menu_text">%1$s menüsü henüz yüklenmemiş. Uygulamadan yükleyebilirsin.</string>
+
+    <string name="tile_filters">Öğle Filtreleri</string>
+    <string name="tile_filters_sub">Sevdiğin veya sevmediğin yemekler için özel bildirimler</string>
+    <string name="filters_title">Öğle Filtreleri</string>
+    <string name="filters_note">Not: Filtreler yalnızca öğle yemeği için geçerlidir. Sabah ve akşam bildirimleri filtrelenmez.</string>
+    <string name="filters_how">Bir yemek adı yaz. Öğle menüsünde o yemek olduğunda kendi yazdığın mesajla bildirim alırsın.</string>
+    <string name="filters_master">Filtreleri kullan</string>
+    <string name="filters_empty">Henüz filtre eklenmedi.</string>
+    <string name="filters_add">+ Filtre ekle</string>
+    <string name="filter_dialog_add">Filtre ekle</string>
+    <string name="filter_dialog_edit">Filtreyi düzenle</string>
+    <string name="filter_field_keys">Yemek adı</string>
+    <string name="filter_hint_keys">örn. puding</string>
+    <string name="filter_keys_help">Birden fazla yemeği virgülle ayırabilirsin (örn. puding, sütlaç).</string>
+    <string name="filter_field_msg">Bildirim mesajı</string>
+    <string name="filter_hint_msg">örn. Bugün puding var</string>
+    <string name="filter_msg_help">Boş bırakırsan varsayılan bir mesaj yazılır.</string>
+    <string name="filter_mode_label">Ne yapsın?</string>
+    <string name="filter_mode_only">Sadece bu yemek olduğunda bildir (diğer günler öğle bildirimi gelmez)</string>
+    <string name="filter_mode_extra">Normal öğle bildirimine ek olarak ayrıca haber ver</string>
+    <string name="filter_summary_only">Sadece bu olduğunda</string>
+    <string name="filter_summary_extra">Ek bildirim</string>
+    <string name="filter_save">Kaydet</string>
+    <string name="filter_err_keys">Yemek adı boş olamaz.</string>
+    <string name="filter_default_msg">Bugün %1$s var</string>
+    <string name="filter_delete_confirm">Bu filtre silinsin mi?</string>
 </resources>

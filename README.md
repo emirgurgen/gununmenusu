@@ -11,7 +11,7 @@
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Android%208.0%2B-3DDC84?logo=android&logoColor=white">
   <img alt="Dil" src="https://img.shields.io/badge/dil-Kotlin-7F52FF?logo=kotlin&logoColor=white">
-  <img alt="Sürüm" src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.3-E8590C">
+  <img alt="Sürüm" src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.4-E8590C">
   <img alt="Bağımlılık" src="https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-2F9E44">
 </p>
 
@@ -23,6 +23,7 @@
 - [Özellikler](#özellikler)
 - [Nasıl çalışır](#nasıl-çalışır)
 - [Desteklenen dosyalar ve menü düzenleri](#desteklenen-dosyalar-ve-menü-düzenleri)
+- [Öğle filtreleri](#öğle-filtreleri)
 - [Kurulum](#kurulum)
 - [Kullanım](#kullanım)
 - [Gizlilik ve izinler](#gizlilik-ve-izinler)
@@ -47,6 +48,7 @@ Uygulama internet bağlantısı gerektirmez. Menüler yalnızca telefonda saklan
 | **Öğüne göre bildirim** | Sabah, öğle ve akşam bildirimlerini birbirinden bağımsız aç veya kapat. |
 | **Çoklu bildirim saati** | Her öğün için istediğin kadar saat ekle. Örneğin öğle menüsü hem 10:00'da hem 12:00'de gelebilir. |
 | **Hafta sonu seçeneği** | Cumartesi ve pazar günleri bildirim almak istemiyorsan tek dokunuşla kapat. |
+| **Öğle filtreleri** | Sevdiğin veya sevmediğin yemekler için kendi yazdığın mesajla özel bildirim al. Yalnızca öğle yemeği için geçerlidir. |
 | **Aylık menü görünümü** | Ayın tüm günlerini öğün öğün gör, aylar arasında gez. Bugünün kartı vurgulanır ve otomatik görünür olur. |
 | **Ana ekran widget'ı** | Bugünün sabah, öğle ve akşam menüsünü ana ekranda göster. Widget her gece yarısından sonra kendiliğinden yenilenir. |
 | **Koyu tema** | Açık, koyu veya sistem temasını seç. Widget da seçtiğin temaya uyar. |
@@ -128,6 +130,36 @@ Tarih            Menü
 
 Dosyada menü bulunamazsa uygulama bunu bir mesajla bildirir.
 
+## Öğle filtreleri
+
+Filtreler **yalnızca öğle yemeği** için geçerlidir. Sabah ve akşam bildirimleri filtrelenmez.
+
+Ana ekrandaki **Öğle Filtreleri** kartından bir filtre eklersin. Filtre üç şeyden oluşur:
+
+- **Yemek adı:** Birden fazla yemeği virgülle ayırabilirsin (örneğin `puding, sütlaç`). Eşleştirme büyük küçük harf ve Türkçe karakter farkına bakmaz. Yemek adının bir parçası yeterlidir: `yeşil mercimek` yazarsan menüdeki `Yeşil Mercimek Çorba` da eşleşir.
+- **Bildirim mesajı:** Bildirimde görünecek metni sen yazarsın (`Bugün puding var`, `TURŞUUUUUU`, `Bugün yemek çok kötü` gibi). Boş bırakırsan `Bugün … var` yazılır.
+- **Davranış:** İki seçenekten biri.
+
+| Davranış | Ne olur |
+|---|---|
+| Sadece bu yemek olduğunda bildir | Öğle bildirimi yalnızca yemek menüdeyken ve senin mesajınla gelir. Yemek olmayan günlerde öğle bildirimi hiç gelmez. |
+| Normal öğle bildirimine ek olarak haber ver | Normal öğle bildirimi her gün gelir. Yemek menüdeyken ayrıca senin mesajın da gelir. |
+
+Örnekler:
+
+| Kişi | Yemek adı | Mesaj | Davranış |
+|---|---|---|---|
+| Sadece tatlı yiyen | `puding` | `Bugün puding var` | Sadece bu yemek olduğunda bildir |
+| Turşuyu çok seven | `turşu` | `TURŞUUUUUU` | Ek bildirim |
+| Yeşil mercimeği sevmeyen | `yeşil mercimek` | `Bugün yemek çok kötü` | Ek bildirim |
+
+Ayrıntılar:
+
+- İstediğin kadar filtre ekleyebilirsin. Her filtreyi ayrı ayrı kapatabilir, düzenleyebilir veya silebilirsin. Sayfanın üstündeki **Filtreleri kullan** anahtarı hepsini birden kapatır.
+- "Sadece bu yemek olduğunda bildir" davranışlı en az bir etkin filtre varsa normal öğle bildirimi hiç gönderilmez. Yalnızca filtre bildirimleri gelir.
+- Filtre bildirimleri, öğle için ayarladığın bildirim saatlerinde gönderilir. Öğle için birden fazla saat varsa aynı filtre bildirimi her saatte yeniden gösterilir ama üst üste birikmez.
+- Öğle bildirimi kapalıysa filtre bildirimleri de gelmez.
+
 ## Kurulum
 
 Uygulama henüz bir mağazada yayınlanmamıştır. APK dosyasını iki yoldan elde edebilirsin.
@@ -161,8 +193,9 @@ Bilgisayara ek bir program kurmanı gerektirmez.
    - **Bildirimler:** Her öğün için anahtarla bildirimi aç veya kapat, saat satırındaki saate dokunarak değiştir, **+ Saat ekle** ile ek bildirim saati tanımla, gereksiz saati ✕ ile sil.
    - **Hafta sonu da bildirim al** anahtarıyla cumartesi ve pazar bildirimlerini yönet.
    - **Test bildirimi gönder** ile bildirimlerin çalıştığını kontrol et.
-4. **Widget ekle:** Ana ekranda boş bir yere uzun bas, **Widget'lar** bölümünden **Günün Menüsü**'nü seç ve yerleştir. Widget'a dokununca uygulama açılır. Boyutunu ihtiyacına göre büyütebilirsin.
-5. **Yeni ay:** Ay değiştiğinde yeni ayın dosyasını yükle. Yüklemezsen o ay için bir kez uyarı alırsın.
+4. **Filtre ekle:** Ana ekrandaki **Öğle Filtreleri**'ne dokun, **+ Filtre ekle** ile bir yemek adı, mesaj ve davranış seç. Ayrıntılar için [Öğle filtreleri](#öğle-filtreleri) bölümüne bak.
+5. **Widget ekle:** Ana ekranda boş bir yere uzun bas, **Widget'lar** bölümünden **Günün Menüsü**'nü seç ve yerleştir. Widget'a dokununca uygulama açılır. Boyutunu ihtiyacına göre büyütebilirsin.
+6. **Yeni ay:** Ay değiştiğinde yeni ayın dosyasını yükle. Yüklemezsen o ay için bir kez uyarı alırsın.
 
 İlk açılışta, bildirimlerin zamanında gelmesi için pil optimizasyonunu kapatmanı öneren tek seferlik bir bilgilendirme gösterilir. Bu zorunlu değildir, istediğinde ayarlardaki düğmeyle de yapabilirsin.
 
@@ -194,6 +227,11 @@ Kullanılan izinler:
 
 **Menü ekranda yanlış öğünde görünüyor.**
 - Öğün başlıklarının yukarıda listelenen ifadelerden biriyle yazıldığını kontrol et. Başlık yoksa yemekler öğle menüsü sayılır.
+
+**Filtre bildirimi gelmiyor.**
+- Filtreler yalnızca öğle yemeği için çalışır ve öğle bildirimi açık olmalıdır.
+- Sayfanın üstündeki **Filtreleri kullan** anahtarının ve ilgili filtrenin anahtarının açık olduğunu kontrol et.
+- Yemek adını menüde göründüğü gibi yaz. Yemek adının bir parçası yeterlidir ama kelimeler farklıysa (örneğin `mercimek çorbası` yerine `mercimek`) eşleşmeyebilir.
 
 **Widget güncellenmiyor.**
 - Uygulamayı bir kez açmak widget'ı yeniler. Widget her gece yarısından sonra da kendiliğinden güncellenir. Pil kısıtlaması olan telefonlarda bu gecikebilir.
@@ -237,6 +275,8 @@ GununMenusu/
 │       │   ├── MainActivity.kt      Ana ekran, menü yükleme
 │       │   ├── MonthlyActivity.kt   Aylık menü görünümü
 │       │   ├── SettingsActivity.kt  Görünüm ve bildirim ayarları
+│       │   ├── FilterActivity.kt    Öğle filtreleri ekranı
+│       │   ├── Filters.kt           Filtre kayıtları ve eşleştirme
 │       │   ├── BaseActivity.kt      Tema ve dil uygulayan temel ekran
 │       │   ├── LocaleHelper.kt      Dil yönetimi
 │       │   ├── MenuParser.kt        Dosya okuyucular (xlsx, ods, docx, csv)
@@ -259,6 +299,7 @@ GununMenusu/
 
 - Okuyucu çok sayıda düzeni tanır ama her olası tablo tasarımını çözemeyebilir. Beklenmedik bir düzende yanlış veya eksik menü çıkabilir. Bu durumda dosyayı yukarıdaki düzenlerden birine uygun hale getirmek yeterlidir.
 - Eski `.xls`, PDF ve resim dosyaları desteklenmez.
+- Filtreler yalnızca öğle yemeği için çalışır ve yemek adlarını metin olarak eşleştirir. Yazım farkı olan yemek adları eşleşmeyebilir.
 - `.docx` dosyalarında yalnızca tablolar okunur.
 - Mevcut APK `debug` anahtarıyla imzalıdır. Bu, dağıtım için ideal değildir ve güncellemelerin üstüne kurulmasını engelleyebilir.
 - Bazı üretici arayüzleri pil kısıtlamaları nedeniyle bildirimleri ve widget yenilemesini geciktirebilir. Bu, uygulamanın dışında kalan bir sistem davranışıdır.

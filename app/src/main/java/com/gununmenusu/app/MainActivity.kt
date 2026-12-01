@@ -94,6 +94,12 @@ class MainActivity : BaseActivity() {
             }
         )
 
+        content.addView(
+            tile(this, "\uD83D\uDD0D", getString(R.string.tile_filters), getString(R.string.tile_filters_sub), UiColors.ACCENT) {
+                startActivity(Intent(this, FilterActivity::class.java))
+            }
+        )
+
         content.addView(sectionHeader(this, getString(R.string.loaded_menus)))
         monthsBox = LinearLayout(this)
         monthsBox.orientation = LinearLayout.VERTICAL

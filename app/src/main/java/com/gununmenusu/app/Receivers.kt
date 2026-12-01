@@ -41,11 +41,36 @@ class AlarmReceiver : BroadcastReceiver() {
         }
         val items = menus[today]?.items(meal) ?: return
         if (items.isEmpty()) return
-        Notifier.show(
-            ctx, Scheduler.code(meal, minute),
-            lc.getString(R.string.notif_title, Meals.name(lc, meal).lowercase(loc)),
-            items.joinToString(" • ")
-        )
+
+        fun showNormal() {
+            Notifier.show(
+                ctx, Scheduler.code(meal, minute),
+                lc.getString(R.string.notif_title, Meals.name(lc, meal).lowercase(loc)),
+                items.joinToString(" • ")
+            )
+        }
+
+        // Filtreler yalnızca öğle yemeği için geçerlidir
+        if (meal == "o" && FilterStore.masterOn(ctx)) {
+            val rules = FilterStore.load(ctx).filter { it.enabled }
+            if (rules.isNotEmpty()) {
+                // "Sadece bu olduğunda" kuralı varsa normal öğle bildirimi hiç gönderilmez
+                if (rules.none { it.mode == "only" }) showNormal()
+                for (r in rules) {
+                    val hit = FilterEngine.matches(r, items)
+                    if (hit.isEmpty()) continue
+                    val names = hit.joinToString(", ")
+                    val custom = r.msg.isNotBlank()
+                    Notifier.show(
+                        ctx, 70000 + (r.id % 10000).toInt(),
+                        if (custom) r.msg else lc.getString(R.string.filter_default_msg, names),
+                        if (custom) names else ""
+                    )
+                }
+                return
+            }
+        }
+        showNormal()
     }
 }
 

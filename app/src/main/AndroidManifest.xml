@@ -24,6 +24,7 @@
 
         <activity android:name=".MonthlyActivity" android:exported="false" />
         <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".FilterActivity" android:exported="false" />
 
         <receiver
             android:name=".TodayWidget"

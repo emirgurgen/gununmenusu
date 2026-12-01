@@ -57,4 +57,30 @@
     <string name="notif_title">Today\'s %1$s menu</string>
     <string name="no_menu_title">No menu for this month</string>
     <string name="no_menu_text">The menu for %1$s hasn\'t been uploaded yet. You can upload it in the app.</string>
+
+    <string name="tile_filters">Lunch Filters</string>
+    <string name="tile_filters_sub">Custom alerts for foods you love or dislike</string>
+    <string name="filters_title">Lunch Filters</string>
+    <string name="filters_note">Note: Filters only apply to lunch. Breakfast and dinner notifications are never filtered.</string>
+    <string name="filters_how">Type a food name. When it\'s on the lunch menu, you get a notification with your own message.</string>
+    <string name="filters_master">Use filters</string>
+    <string name="filters_empty">No filters yet.</string>
+    <string name="filters_add">+ Add filter</string>
+    <string name="filter_dialog_add">Add filter</string>
+    <string name="filter_dialog_edit">Edit filter</string>
+    <string name="filter_field_keys">Food name</string>
+    <string name="filter_hint_keys">e.g. pudding</string>
+    <string name="filter_keys_help">Separate several foods with commas (e.g. pudding, rice pudding).</string>
+    <string name="filter_field_msg">Notification message</string>
+    <string name="filter_hint_msg">e.g. Pudding today</string>
+    <string name="filter_msg_help">If left empty, a default message is used.</string>
+    <string name="filter_mode_label">What should it do?</string>
+    <string name="filter_mode_only">Notify only when this food is served (no lunch notification on other days)</string>
+    <string name="filter_mode_extra">Send an extra alert on top of the normal lunch notification</string>
+    <string name="filter_summary_only">Only when served</string>
+    <string name="filter_summary_extra">Extra alert</string>
+    <string name="filter_save">Save</string>
+    <string name="filter_err_keys">Enter a food name.</string>
+    <string name="filter_default_msg">%1$s is on today\'s menu</string>
+    <string name="filter_delete_confirm">Delete this filter?</string>
 </resources>

@@ -24,14 +24,15 @@ object Notifier {
             ctx, 100, Intent(ctx, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         )
-        val n = Notification.Builder(ctx, CHANNEL)
+        val b = Notification.Builder(ctx, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
-            .setContentText(text)
-            .setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(open)
             .setAutoCancel(true)
-            .build()
-        ctx.getSystemService(NotificationManager::class.java).notify(id, n)
+        if (text.isNotEmpty()) {
+            b.setContentText(text)
+            b.setStyle(Notification.BigTextStyle().bigText(text))
+        }
+        ctx.getSystemService(NotificationManager::class.java).notify(id, b.build())
     }
 }
