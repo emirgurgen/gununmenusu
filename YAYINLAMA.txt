@@ -1,0 +1,16 @@
+GUNUN MENUSU - GITHUB PAGES KURULUMU
+
+1) Bu docs klasorunun icerigini GitHub deposundaki docs/ klasorune yukle.
+   Depo: https://github.com/emirgurgen45060645-ui/gununmenusu
+2) GitHub deposunda Settings > Pages bolumune gir.
+3) Build and deployment > Deploy from a branch sec.
+4) Branch: main, Folder: /docs secip Save'e bas.
+5) Birkaç dakika sonra site su adreste yayinlanir:
+   https://emirgurgen45060645-ui.github.io/gununmenusu/
+
+APK BUTONU:
+Ana sayfadaki APK baglantisi GitHub Releases > Latest sayfasina gider.
+Indirme calismasi icin GitHub'da Releases > Create a new release ile bir surum olusturup APK dosyasini release asset olarak ekle.
+
+ONEMLI:
+Mevcut Actions is akisi app-debug.apk uretiyor. Debug APK her derlemede farkli gecici imza ile imzalanabildigi icin kalici guncelleme dagitimi icin uygun degildir. Herkese acik surum cikarmadan once sabit bir release imzalama anahtari olusturup guvenli sekilde saklamak ve release APK/AAB uretmek gerekir. Imza anahtarini veya sifresini GitHub'a acik olarak yukleme.
