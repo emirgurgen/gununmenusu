@@ -24,6 +24,12 @@ jobs:
         with:
           gradle-version: 8.7
 
+      - name: Sürüm numarasını al
+        id: version
+        run: |
+          VERSION_NAME=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          echo "name=$VERSION_NAME" >> $GITHUB_OUTPUT
+
       - run: gradle assembleDebug --no-daemon
 
       - name: APK dosyasını yeniden adlandır
@@ -34,12 +40,12 @@ jobs:
           name: GununMenusu-APK
           path: app/build/outputs/apk/debug/Gunun-Menusu.apk
 
-      - name: GitHub Release güncelle
+      - name: GitHub Release oluştur
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: Günün Menüsü - Güncel Sürüm
-          body: Güncel uygulama sürümü.
+          tag_name: v${{ steps.version.outputs.name }}
+          name: Günün Menüsü v${{ steps.version.outputs.name }}
+          body: Günün Menüsü uygulamasının ${{ steps.version.outputs.name }} sürümü.
           files: app/build/outputs/apk/debug/Gunun-Menusu.apk
           overwrite_files: true
           make_latest: true
