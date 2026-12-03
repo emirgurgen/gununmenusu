@@ -18,7 +18,6 @@
     <string name="cancel">Cancel</string>
     <string name="delete_confirm">Delete the menu for %1$s?</string>
 
-
     <string name="reading">Reading menu…</string>
     <string name="err_read">Couldn\'t read the file.</string>
     <string name="err_xls">Old .xls files aren\'t supported. Please save the file as .xlsx and try again.</string>
@@ -130,15 +129,11 @@
     <string name="priv_p8">For privacy questions you can reach Emir Gürgen through GitHub Issues.</string>
 
     <string name="dessert_title">Dessert Analyzer</string>
-    <string name="dessert_pin_setup_title">Set PIN</string>
-    <string name="dessert_pin_setup_msg">Set a PIN of at least 4 digits to protect the hidden dessert analyzer screen.</string>
     <string name="dessert_pin_enter_title">Enter PIN</string>
     <string name="dessert_pin_enter_msg">Enter your PIN to continue.</string>
     <string name="dessert_pin_hint">PIN (at least 4 digits)</string>
-    <string name="dessert_pin_err_short">PIN must be at least 4 digits.</string>
+    <string name="dessert_pin_unlock">Unlock</string>
     <string name="dessert_pin_err_wrong">Incorrect PIN.</string>
-    <string name="dessert_pin_change">Change PIN</string>
-    <string name="dessert_pin_changed">PIN updated.</string>
     <string name="dessert_master">Use dessert analyzer</string>
     <string name="dessert_note">This feature only scans the last line of the lunch menu. Breakfast and dinner are never scanned. When active, it replaces normal lunch notifications and notifies only when dessert is served.</string>
     <string name="dessert_auto_title">1. Automatic detection</string>
