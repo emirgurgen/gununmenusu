@@ -6,9 +6,8 @@ import java.security.MessageDigest
 object DessertStore {
     private fun sp(c: Context) = c.getSharedPreferences("ayarlar", Context.MODE_PRIVATE)
 
-    // PIN açık kaynak kodda düz metin görünmesin diye tuzlanmış (salted) SHA-256 özeti saklanır
     private const val PIN_SALT = "GununMenusu_Secret_Salt_v1#"
-    private const val PIN_HASH = "e7908f90c3f63a84f3620778f90f452d265a6e4c0631954621116c218377c97a"
+    private const val PIN_HASH = "ecdc8b08458424ac7c668250245094a543a20d082769e064a836a4b723aee613"
 
     const val DEFAULT_KEYWORDS = "sütlaç, puding, baklava, kazandibi, revani, şekerpare, kadayıf, helva, aşure, kek, brownie, profiterol, trileçe, tiramisu, güllaç, muhallebi, keşkül, supangle, tulumba, lokma, künefe, irmik, ekler, waffle, dondurma, komposto, hoşaf"
     const val DEFAULT_EXCLUDES = ""
