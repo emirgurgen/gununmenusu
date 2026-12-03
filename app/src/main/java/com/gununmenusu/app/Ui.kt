@@ -176,17 +176,6 @@ fun pillButton(ctx: Context, label: String, color: Int, onClick: () -> Unit): Te
     return b
 }
 
-fun Context.openBatterySettings() {
-    try {
-        startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    } catch (e: Exception) {
-        try {
-            startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        } catch (e2: Exception) {
-        }
-    }
-}
-
 /** Başlık (ve isteğe bağlı alt yazı) solda, ok sağda; dokununca [onClick] çalışır. */
 fun rowCard(ctx: Context, title: String, sub: String?, onClick: () -> Unit): LinearLayout {
     val card = cardView(ctx)

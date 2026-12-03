@@ -44,10 +44,6 @@
     <string name="notif_n">Bildirim %1$d</string>
     <string name="add_time">+ Saat ekle</string>
     <string name="weekend">Hafta sonu da bildirim al</string>
-    <string name="test_btn">Test bildirimi gönder</string>
-    <string name="test_title">Test bildirimi</string>
-    <string name="test_text">Bildirimler çalışıyor.</string>
-    <string name="battery_btn">Pil optimizasyonu ayarlarını aç</string>
 
     <string name="channel_name">Menü bildirimleri</string>
     <string name="notif_title">Bugünün %1$s menüsü</string>

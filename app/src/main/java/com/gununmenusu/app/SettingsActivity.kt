@@ -72,14 +72,6 @@ class SettingsActivity : BaseActivity() {
         wcard.addView(wsw)
         content.addView(wcard)
 
-        content.addView(tv(ctx, "", 4f, Color.WHITE, false))
-        content.addView(pillButton(ctx, getString(R.string.test_btn), UiColors.ACCENT) {
-            Notifier.show(ctx, 99999, getString(R.string.test_title), getString(R.string.test_text))
-        })
-        content.addView(pillButton(ctx, getString(R.string.battery_btn), UiColors.GRAY_BTN) {
-            ctx.openBatterySettings()
-        })
-
         // --- Bilgi ---
         content.addView(sectionHeader(ctx, getString(R.string.section_info)))
         content.addView(rowCard(ctx, getString(R.string.about_title), null) {
