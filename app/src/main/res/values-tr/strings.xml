@@ -18,7 +18,6 @@
     <string name="cancel">Vazgeç</string>
     <string name="delete_confirm">%1$s menüsü silinsin mi?</string>
 
-
     <string name="reading">Menü okunuyor…</string>
     <string name="err_read">Dosya okunamadı.</string>
     <string name="err_xls">Eski .xls biçimi desteklenmiyor. Dosyayı .xlsx olarak kaydedip tekrar dene.</string>
@@ -130,15 +129,11 @@
     <string name="priv_p8">Gizlilikle ilgili soruların için GitHub Issues üzerinden Emir Gürgen\'e ulaşabilirsin.</string>
 
     <string name="dessert_title">Tatlı Analizi</string>
-    <string name="dessert_pin_setup_title">PIN Belirle</string>
-    <string name="dessert_pin_setup_msg">Gizli tatlı analizi ekranını korumak için en az 4 haneli bir PIN numarası belirle.</string>
     <string name="dessert_pin_enter_title">PIN Girin</string>
     <string name="dessert_pin_enter_msg">Devam etmek için PIN numaranızı girin.</string>
     <string name="dessert_pin_hint">PIN (en az 4 rakam)</string>
-    <string name="dessert_pin_err_short">PIN en az 4 rakam olmalıdır.</string>
+    <string name="dessert_pin_unlock">Aç</string>
     <string name="dessert_pin_err_wrong">Hatalı PIN.</string>
-    <string name="dessert_pin_change">PIN numarasını değiştir</string>
-    <string name="dessert_pin_changed">PIN güncellendi.</string>
     <string name="dessert_master">Tatlı analizini kullan</string>
     <string name="dessert_note">Bu özellik yalnızca öğle yemeğinin en alt satırını tarar. Sabah ve akşam menüleri taranmaz. Aktif olduğunda normal öğle bildirimlerinin yerine geçer ve yalnızca tatlı çıktığında bildirim gönderir.</string>
     <string name="dessert_auto_title">1. Otomatik algılama</string>
