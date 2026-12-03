@@ -1,7 +1,7 @@
 GUNUN MENUSU - YAYINLAMA REHBERI
 =================================
-Depo: https://github.com/emirgurgen45060645-ui/gununmenusu
-Site: https://emirgurgen45060645-ui.github.io/gununmenusu/
+Depo: https://github.com/emirgurgen/gununmenusu
+Site: https://emirgurgen.github.io/gununmenusu/
 
 A) BIR KERELIK KURULUM
 1) Imza anahtari: "imza-anahtari" klasorundeki SIFRELER.txt dosyasini ac.

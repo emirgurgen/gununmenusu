@@ -11,7 +11,7 @@
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Android%208.0%2B-3DDC84?logo=android&logoColor=white">
   <img alt="Dil" src="https://img.shields.io/badge/dil-Kotlin-7F52FF?logo=kotlin&logoColor=white">
-  <img alt="Sürüm" src="https://img.shields.io/github/v/release/emirgurgen45060645-ui/gununmenusu?label=s%C3%BCr%C3%BCm&color=E8590C">
+  <img alt="Sürüm" src="https://img.shields.io/github/v/release/emirgurgen/gununmenusu?label=s%C3%BCr%C3%BCm&color=E8590C">
   <img alt="Bağımlılık" src="https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-2F9E44">
 </p>
 
@@ -170,7 +170,7 @@ Ayrıntılar:
 
 ### APK'yı indirme
 
-1. [Web sitesindeki](https://emirgurgen45060645-ui.github.io/gununmenusu/) **APK'yı indir** düğmesine dokun. Düğme her zaman en son sürümün `Gunun-Menusu.apk` dosyasını indirir. Aynı dosya GitHub'daki [Releases](https://github.com/emirgurgen45060645-ui/gununmenusu/releases/latest) sayfasında da bulunur.
+1. [Web sitesindeki](https://emirgurgen.github.io/gununmenusu/) **APK'yı indir** düğmesine dokun. Düğme her zaman en son sürümün `Gunun-Menusu.apk` dosyasını indirir. Aynı dosya GitHub'daki [Releases](https://github.com/emirgurgen/gununmenusu/releases/latest) sayfasında da bulunur.
 2. Dosyaya dokun. Telefon bilinmeyen kaynaklardan kuruluma izin isterse izin ver. Mağaza dışından kurulan uygulamalarda Android'in “zararlı olabilir” türünde uyarı göstermesi normaldir.
 3. Uygulamayı aç ve bildirim izni sorulursa **İzin ver**'e dokun.
 
@@ -204,7 +204,7 @@ Bildirimlerin zamanında gelmesi için istersen ayarlardaki **Pil optimizasyonu 
 - İnternet izni **yalnızca** GitHub'daki herkese açık sürüm bilgisini okuyup yeni güncelleme olup olmadığını öğrenmek içindir. Menülerin ve ayarların asla internete gönderilmez.
 - Menüler ve ayarlar yalnızca telefonda, uygulamanın kendi depolama alanında tutulur. Uygulamayı kaldırırsan hepsi silinir.
 - Seçtiğin dosya yalnızca bir kez okunur, dosyanın kopyası saklanmaz.
-- Gizlilik politikası uygulamada (**Ayarlar → Gizlilik Politikası**) ve [web sitesinde](https://emirgurgen45060645-ui.github.io/gununmenusu/gizlilik.html) yayınlanır.
+- Gizlilik politikası uygulamada (**Ayarlar → Gizlilik Politikası**) ve [web sitesinde](https://emirgurgen.github.io/gununmenusu/gizlilik.html) yayınlanır.
 
 | İzin | Neden gerekli |
 |---|---|

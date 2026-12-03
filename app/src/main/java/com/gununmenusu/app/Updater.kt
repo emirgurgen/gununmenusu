@@ -14,12 +14,12 @@ import java.net.URL
 
 /** GitHub'daki en son sürümü kontrol eder. Kişisel veri göndermez, yalnızca herkese açık sürüm bilgisini okur. */
 object Updater {
-    const val REPO = "emirgurgen45060645-ui/gununmenusu"
+    const val REPO = "emirgurgen/gununmenusu"
     const val API = "https://api.github.com/repos/$REPO/releases/latest"
     const val RELEASE_PAGE = "https://github.com/$REPO/releases/latest"
     const val REPO_URL = "https://github.com/$REPO"
     const val ISSUES_URL = "https://github.com/$REPO/issues"
-    const val SITE = "https://emirgurgen45060645-ui.github.io/gununmenusu/"
+    const val SITE = "https://emirgurgen.github.io/gununmenusu/"
 
     private const val JOB_ID = 4711
     private const val DAY_MS = 24L * 60 * 60 * 1000
