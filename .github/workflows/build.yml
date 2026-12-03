@@ -1,3 +1,4 @@
+
 name: APK derle
 
 on:
@@ -18,6 +19,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
@@ -30,8 +32,6 @@ jobs:
         with:
           gradle-version: 8.7
 
-      # Sürüm otomatik artar: son yayınlanan sürüm 1.5 ise bu derleme 1.6 olur.
-      # Elle atlamak istersen SURUM.txt dosyasına daha büyük bir numara yaz (örn. 2.0).
       - name: Sürüm numarasını belirle
         id: version
         env:
@@ -69,20 +69,20 @@ jobs:
             echo "::warning::KEYSTORE_BASE64 sırrı yok. APK geçici debug anahtarıyla imzalanacak; güncellemeler eski sürümün üstüne kurulamayabilir."
           fi
 
-     - name: APK derle (imzalı)
-  env:
-    KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-    KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-    KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-  run: >
-    gradle assembleRelease --no-daemon
-    -PappVersionName=${{ steps.version.outputs.name }}
-    -PappVersionCode=${{ steps.version.outputs.code }}
+      - name: APK derle (imzalı)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: >
+          gradle assembleRelease --no-daemon
+          -PappVersionName=${{ steps.version.outputs.name }}
+          -PappVersionCode=${{ steps.version.outputs.code }}
 
       - name: APK dosyasını adlandır
-  run: |
-    mkdir -p dist
-    cp app/build/outputs/apk/release/app-release.apk dist/Gunun-Menusu.apk
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/Gunun-Menusu.apk
 
       - name: Sürüm notlarını hazırla
         run: |
