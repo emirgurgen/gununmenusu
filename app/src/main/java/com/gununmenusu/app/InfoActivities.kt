@@ -19,7 +19,6 @@ private fun centered(t: TextView): TextView {
     return t
 }
 
-/** Güvenlik açıklaması kartı (Hakkında ve Gizlilik ekranlarında ortak). */
 private fun safeCard(act: BaseActivity): LinearLayout {
     val card = cardView(act)
     card.background = rounded(act, UiColors.TODAY, 16)
@@ -101,7 +100,6 @@ class AboutActivity : BaseActivity() {
     }
 
     private fun openSecretDessertScreen() {
-        // Daha önce doğru PIN girildiyse bir daha sorma, doğrudan aç
         if (DessertStore.isUnlocked(this)) {
             startActivity(Intent(this, DessertActivity::class.java))
             return
