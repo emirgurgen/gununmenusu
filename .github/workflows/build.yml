@@ -1,13 +1,19 @@
-
 name: APK derle
 
 on:
   push:
     branches: [ main, master ]
+    paths-ignore:
+      - 'docs/**'
+      - 'README.md'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: apk-derle
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -24,28 +30,87 @@ jobs:
         with:
           gradle-version: 8.7
 
-      - name: Sürüm numarasını al
+      # Sürüm otomatik artar: son yayınlanan sürüm 1.5 ise bu derleme 1.6 olur.
+      # Elle atlamak istersen SURUM.txt dosyasına daha büyük bir numara yaz (örn. 2.0).
+      - name: Sürüm numarasını belirle
         id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION_NAME=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
-          echo "name=$VERSION_NAME" >> $GITHUB_OUTPUT
+          FILE_V=$(tr -d ' \r\n' < SURUM.txt)
+          LATEST_TAG=$(gh release view --json tagName -q .tagName 2>/dev/null || true)
+          LATEST_V=${LATEST_TAG#v}
+          if [ -z "$LATEST_V" ]; then
+            NEXT="$FILE_V"
+          else
+            HIGHEST=$(printf '%s\n%s\n' "$FILE_V" "$LATEST_V" | sort -V | tail -n1)
+            if [ "$FILE_V" != "$LATEST_V" ] && [ "$HIGHEST" = "$FILE_V" ]; then
+              NEXT="$FILE_V"
+            else
+              NEXT="${HIGHEST%.*}.$(( ${HIGHEST##*.} + 1 ))"
+            fi
+          fi
+          MAJOR=${NEXT%%.*}
+          MINOR=${NEXT#*.}
+          CODE=$(( MAJOR * 1000 + MINOR ))
+          echo "Yeni sürüm: $NEXT (kod $CODE)"
+          echo "name=$NEXT" >> "$GITHUB_OUTPUT"
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
 
-      - run: gradle assembleDebug --no-daemon
+      - name: İmza anahtarını hazırla
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+            echo "Yayın imza anahtarı bulundu."
+          else
+            echo "::warning::KEYSTORE_BASE64 sırrı yok. APK geçici debug anahtarıyla imzalanacak; güncellemeler eski sürümün üstüne kurulamayabilir."
+          fi
 
-      - name: APK dosyasını yeniden adlandır
-        run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Gunun-Menusu.apk
+      - name: APK ve AAB derle (imzalı)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: >
+          gradle assembleRelease bundleRelease --no-daemon
+          -PappVersionName=${{ steps.version.outputs.name }}
+          -PappVersionCode=${{ steps.version.outputs.code }}
+
+      - name: Dosyaları adlandır
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/Gunun-Menusu.apk
+          cp app/build/outputs/bundle/release/app-release.aab dist/Gunun-Menusu.aab
+
+      - name: Sürüm notlarını hazırla
+        run: |
+          if [ -s SURUM_NOTLARI.md ]; then
+            cp SURUM_NOTLARI.md "$RUNNER_TEMP/notlar.md"
+          else
+            echo "Günün Menüsü ${{ steps.version.outputs.name }} sürümü." > "$RUNNER_TEMP/notlar.md"
+          fi
+          {
+            echo ""
+            echo "---"
+            echo "Kurulum: aşağıdaki **Gunun-Menusu.apk** dosyasını indirip telefonuna kur."
+          } >> "$RUNNER_TEMP/notlar.md"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: GununMenusu-APK
-          path: app/build/outputs/apk/debug/Gunun-Menusu.apk
+          name: GununMenusu
+          path: |
+            dist/Gunun-Menusu.apk
+            dist/Gunun-Menusu.aab
 
       - name: GitHub Release oluştur
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.name }}
           name: Günün Menüsü v${{ steps.version.outputs.name }}
-          body: Günün Menüsü uygulamasının ${{ steps.version.outputs.name }} sürümü.
-          files: app/build/outputs/apk/debug/Gunun-Menusu.apk
+          body_path: ${{ runner.temp }}/notlar.md
+          files: dist/Gunun-Menusu.apk
           overwrite_files: true
           make_latest: true
