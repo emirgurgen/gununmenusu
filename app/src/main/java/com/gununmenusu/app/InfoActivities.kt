@@ -101,7 +101,12 @@ class AboutActivity : BaseActivity() {
     }
 
     private fun openSecretDessertScreen() {
-        val isSetup = !DessertStore.hasPin(this)
+        // Daha önce doğru PIN girildiyse bir daha sorma, doğrudan aç
+        if (DessertStore.isUnlocked(this)) {
+            startActivity(Intent(this, DessertActivity::class.java))
+            return
+        }
+
         val box = LinearLayout(this)
         box.orientation = LinearLayout.VERTICAL
         box.setPadding(dp(20), dp(12), dp(20), dp(4))
@@ -113,32 +118,23 @@ class AboutActivity : BaseActivity() {
         box.addView(input)
 
         val dlg = AlertDialog.Builder(this, dialogTheme())
-            .setTitle(if (isSetup) R.string.dessert_pin_setup_title else R.string.dessert_pin_enter_title)
-            .setMessage(if (isSetup) R.string.dessert_pin_setup_msg else R.string.dessert_pin_enter_msg)
+            .setTitle(R.string.dessert_pin_enter_title)
+            .setMessage(R.string.dessert_pin_enter_msg)
             .setView(box)
-            .setPositiveButton(R.string.filter_save, null)
+            .setPositiveButton(R.string.dessert_pin_unlock, null)
             .setNegativeButton(R.string.cancel, null)
             .create()
         dlg.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
         dlg.setOnShowListener {
             dlg.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
                 val entered = input.text.toString().trim()
-                if (isSetup) {
-                    if (entered.length < 4) {
-                        Toast.makeText(this, R.string.dessert_pin_err_short, Toast.LENGTH_SHORT).show()
-                        return@setOnClickListener
-                    }
-                    DessertStore.setPin(this, entered)
+                if (DessertStore.verifyPin(entered)) {
+                    DessertStore.setUnlocked(this, true)
                     dlg.dismiss()
                     startActivity(Intent(this, DessertActivity::class.java))
                 } else {
-                    if (entered == DessertStore.pin(this)) {
-                        dlg.dismiss()
-                        startActivity(Intent(this, DessertActivity::class.java))
-                    } else {
-                        Toast.makeText(this, R.string.dessert_pin_err_wrong, Toast.LENGTH_SHORT).show()
-                        input.setText("")
-                    }
+                    Toast.makeText(this, R.string.dessert_pin_err_wrong, Toast.LENGTH_SHORT).show()
+                    input.setText("")
                 }
             }
         }
