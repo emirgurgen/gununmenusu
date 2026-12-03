@@ -2,6 +2,7 @@ package com.gununmenusu.app
 
 import android.app.AlertDialog
 import android.app.TimePickerDialog
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.Gravity
@@ -56,6 +57,7 @@ class SettingsActivity : BaseActivity() {
         content.addView(hint)
 
         for (m in Meals.ALL) content.addView(mealCard(m))
+        content.addView(eveCard())
 
         val wcard = cardView(ctx)
         val wsw = Switch(ctx)
@@ -76,6 +78,15 @@ class SettingsActivity : BaseActivity() {
         })
         content.addView(pillButton(ctx, getString(R.string.battery_btn), UiColors.GRAY_BTN) {
             ctx.openBatterySettings()
+        })
+
+        // --- Bilgi ---
+        content.addView(sectionHeader(ctx, getString(R.string.section_info)))
+        content.addView(rowCard(ctx, getString(R.string.about_title), null) {
+            startActivity(Intent(ctx, AboutActivity::class.java))
+        })
+        content.addView(rowCard(ctx, getString(R.string.about_privacy), null) {
+            startActivity(Intent(ctx, PrivacyActivity::class.java))
         })
 
         root.addView(scrollWith(ctx, content))
@@ -107,6 +118,54 @@ class SettingsActivity : BaseActivity() {
                 }
                 .setNegativeButton(R.string.cancel, null)
                 .show()
+        }
+        return card
+    }
+
+    /** Bir gün önceden "yarının kahvaltısı" hatırlatması: anahtar ve saat seçici. */
+    private fun eveCard(): LinearLayout {
+        val ctx = this
+        val card = cardView(ctx)
+
+        val sw = Switch(ctx)
+        sw.text = "\uD83C\uDF06 " + getString(R.string.eve_title)
+        sw.textSize = 17f
+        sw.setTextColor(UiColors.TEXT)
+        sw.isChecked = Prefs.eveEnabled(ctx)
+        card.addView(sw)
+
+        val sub = tv(ctx, getString(R.string.eve_sub), 13f, UiColors.SUBTEXT, false)
+        sub.setPadding(0, dp(4), 0, dp(8))
+        card.addView(sub)
+
+        val row = LinearLayout(ctx)
+        row.orientation = LinearLayout.HORIZONTAL
+        row.gravity = Gravity.CENTER_VERTICAL
+
+        val label = tv(ctx, getString(R.string.eve_time_label), 15f, UiColors.SUBTEXT, false)
+        label.layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
+        row.addView(label)
+
+        val pill = tv(ctx, fmt(Prefs.eveTime(ctx)), 16f, Color.WHITE, true)
+        pill.background = rounded(ctx, UiColors.YELLOW, 12)
+        pill.setPadding(dp(16), dp(8), dp(16), dp(8))
+        pill.setOnClickListener {
+            if (!sw.isChecked) return@setOnClickListener
+            val t = Prefs.eveTime(ctx)
+            TimePickerDialog(ctx, dialogTheme(), { _, h, min ->
+                Prefs.setEveTime(ctx, h * 60 + min)
+                pill.text = fmt(h * 60 + min)
+                Scheduler.scheduleEve(ctx)
+            }, t / 60, t % 60, true).show()
+        }
+        row.addView(pill)
+        row.alpha = if (sw.isChecked) 1f else 0.35f
+        card.addView(row)
+
+        sw.setOnCheckedChangeListener { _, checked ->
+            Prefs.setEveEnabled(ctx, checked)
+            Scheduler.scheduleEve(ctx)
+            row.alpha = if (checked) 1f else 0.35f
         }
         return card
     }

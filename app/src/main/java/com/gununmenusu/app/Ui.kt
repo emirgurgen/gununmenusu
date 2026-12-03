@@ -37,6 +37,7 @@ object UiColors {
     val RED: Int get() = pick("#E03131", "#FF6B6B")
     val GRAY_BTN: Int get() = pick("#868E96", "#5C534B")
 
+    val BLUE: Int = Color.parseColor("#1971C2")
     val GREEN: Int = Color.parseColor("#2F9E44")
     val INDIGO: Int = Color.parseColor("#5F3DC4")
     val YELLOW: Int = Color.parseColor("#F59F00")
@@ -183,5 +184,29 @@ fun Context.openBatterySettings() {
             startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (e2: Exception) {
         }
+    }
+}
+
+/** Başlık (ve isteğe bağlı alt yazı) solda, ok sağda; dokununca [onClick] çalışır. */
+fun rowCard(ctx: Context, title: String, sub: String?, onClick: () -> Unit): LinearLayout {
+    val card = cardView(ctx)
+    card.orientation = LinearLayout.HORIZONTAL
+    card.gravity = Gravity.CENTER_VERTICAL
+    val col = LinearLayout(ctx)
+    col.orientation = LinearLayout.VERTICAL
+    col.layoutParams = LinearLayout.LayoutParams(0, WRAP, 1f)
+    col.addView(tv(ctx, title, 17f, UiColors.TEXT, false))
+    if (sub != null) col.addView(tv(ctx, sub, 13f, UiColors.SUBTEXT, false))
+    card.addView(col)
+    card.addView(tv(ctx, "\u203A", 26f, UiColors.SUBTEXT, true))
+    card.isClickable = true
+    card.setOnClickListener { onClick() }
+    return card
+}
+
+fun Context.openUrl(url: String) {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    } catch (e: Exception) {
     }
 }

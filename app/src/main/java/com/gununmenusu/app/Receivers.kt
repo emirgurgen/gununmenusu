@@ -74,8 +74,27 @@ class AlarmReceiver : BroadcastReceiver() {
     }
 }
 
+/** Bir gün önceden: yarının kahvaltı (sabah) menüsünü bildirir. */
+class EveAlarmReceiver : BroadcastReceiver() {
+    override fun onReceive(ctx: Context, intent: Intent) {
+        if (!Prefs.eveEnabled(ctx)) return
+        // Zinciri sürdür: ertesi akşam için hemen kur
+        Scheduler.scheduleEve(ctx)
+
+        val tomorrow = LocalDate.now().plusDays(1)
+        val weekend = tomorrow.dayOfWeek == DayOfWeek.SATURDAY || tomorrow.dayOfWeek == DayOfWeek.SUNDAY
+        if (weekend && !Prefs.weekend(ctx)) return
+
+        val items = MenuStore.load(ctx)[tomorrow]?.items("s") ?: return
+        if (items.isEmpty()) return
+        val lc = LocaleHelper.wrap(ctx)
+        Notifier.show(ctx, 80001, lc.getString(R.string.eve_notif_title), items.joinToString(" \u2022 "))
+    }
+}
+
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
+        Updater.schedule(ctx)
         Scheduler.scheduleAll(ctx)
         WidgetUpdater.updateAll(ctx)
         WidgetUpdater.scheduleMidnight(ctx)

@@ -11,7 +11,7 @@
 <p align="center">
   <img alt="Platform" src="https://img.shields.io/badge/platform-Android%208.0%2B-3DDC84?logo=android&logoColor=white">
   <img alt="Dil" src="https://img.shields.io/badge/dil-Kotlin-7F52FF?logo=kotlin&logoColor=white">
-  <img alt="Sürüm" src="https://img.shields.io/badge/s%C3%BCr%C3%BCm-1.4-E8590C">
+  <img alt="Sürüm" src="https://img.shields.io/github/v/release/emirgurgen45060645-ui/gununmenusu?label=s%C3%BCr%C3%BCm&color=E8590C">
   <img alt="Bağımlılık" src="https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-0-2F9E44">
 </p>
 
@@ -27,17 +27,20 @@
 - [Kurulum](#kurulum)
 - [Kullanım](#kullanım)
 - [Gizlilik ve izinler](#gizlilik-ve-izinler)
+- [Sürüm yayınlama](#sürüm-yayınlama-geliştirici-için)
 - [Sorun giderme](#sorun-giderme)
 - [Teknik bilgiler](#teknik-bilgiler)
 - [Proje yapısı](#proje-yapısı)
 - [Bilinen sınırlamalar](#bilinen-sınırlamalar)
-- [Lisans](#lisans)
+- [Lisans ve telif](#lisans-ve-telif)
 
 ## Genel bakış
 
 **Günün Menüsü**, okul, yurt veya işyeri yemekhanelerinin aylık yemek listesini telefonda takip etmeyi kolaylaştıran bir Android uygulamasıdır. Aylık menü dosyasını bir kez yüklersin. Uygulama, her gün istediğin saatlerde o günün sabah, öğle veya akşam menüsünü bildirim olarak gönderir. İstersen ana ekrana bugünün menüsünü gösteren bir widget da ekleyebilirsin.
 
-Uygulama internet bağlantısı gerektirmez. Menüler yalnızca telefonda saklanır.
+Uygulama menüleri internetsiz kullanır ve yalnızca telefonda saklar. İnternet yalnızca yeni sürüm olup olmadığını öğrenmek için kullanılır.
+
+Geliştirici: **Emir Gürgen**. Uygulama yalnızca Android içindir (iOS için sürüm yoktur).
 
 ## Özellikler
 
@@ -55,7 +58,10 @@ Uygulama internet bağlantısı gerektirmez. Menüler yalnızca telefonda saklan
 | **Türkçe ve İngilizce** | Uygulama dili ayarlardan değiştirilebilir. İlk açılışta cihaz dili Türkçeyse Türkçe, değilse İngilizce açılır. |
 | **Eksik menü uyarısı** | Yeni ayın menüsü yüklenmemişse ayda bir kez uyarı gelir. Menüyü yükleyince bildirimler normal akışına döner. |
 | **Yeniden başlatmaya dayanıklı** | Telefon yeniden başlatılsa veya saat değişse bile bildirimler otomatik olarak yeniden kurulur. |
-| **Çevrimdışı ve bağımlılıksız** | Hiçbir harici kütüphane kullanmaz, internet izni istemez. |
+| **Yarının kahvaltısı** | İstersen her akşam, yarının kahvaltı menüsü seçtiğin saatte bildirim olarak gelir (varsayılan 20:00). |
+| **Güncelleme haberi** | Yeni sürüm çıkınca uygulama açıldığında kısa yenilikleriyle tek bir pencere, uygulama kapalıyken de tek bir bildirim gelir. Ana ekranda GitHub indirme sayfasına giden bir düğme görünür. Kontrol günde bir kez yapılır. |
+| **Hakkında ve gizlilik** | Geliştirici bilgisi, güvenlik açıklaması ve gizlilik politikası uygulamanın içindedir. |
+| **Bağımlılıksız** | Hiçbir harici kütüphane kullanmaz. İnterneti yalnızca güncelleme kontrolü için kullanır. |
 
 Varsayılan bildirim saatleri: **Sabah 07:00**, **Öğle 10:00**, **Akşam 18:00**. Hepsi ayarlardan değiştirilebilir.
 
@@ -162,27 +168,16 @@ Ayrıntılar:
 
 ## Kurulum
 
-Uygulama henüz bir mağazada yayınlanmamıştır. APK dosyasını iki yoldan elde edebilirsin.
+### APK'yı indirme
 
-### Yol 1: GitHub Actions ile (önerilen)
-
-Bilgisayara ek bir program kurmanı gerektirmez.
-
-1. Bu depoya değişiklik gönderildiğinde (`main` veya `master` dalı) **APK derle** iş akışı otomatik çalışır. İstersen **Actions → APK derle → Run workflow** ile elle de başlatabilirsin.
-2. İş akışı bitince çalışmanın sayfasında **Artifacts** bölümünden `GununMenusu-APK` dosyasını indir.
-3. İndirdiğin zip'i aç. İçinden `app-debug.apk` çıkar.
-
-### Yol 2: Android Studio ile
-
-1. Projeyi Android Studio'da aç (`GununMenusu` ana klasörünü seç) ve Gradle eşitlemesinin bitmesini bekle.
-2. **Build → Build Bundle(s) / APK(s) → Build APK(s)** seçeneğini çalıştır.
-3. APK şu yolda oluşur: `app/build/outputs/apk/debug/app-debug.apk`
-
-### Telefona kurulum
-
-1. APK dosyasını telefona aktar (USB, e-posta, bulut depolama vb.).
-2. Dosyaya dokun. Telefon bilinmeyen kaynaklardan kuruluma izin isterse izin ver.
+1. [Web sitesindeki](https://emirgurgen45060645-ui.github.io/gununmenusu/) **APK'yı indir** düğmesine dokun. Düğme her zaman en son sürümün `Gunun-Menusu.apk` dosyasını indirir. Aynı dosya GitHub'daki [Releases](https://github.com/emirgurgen45060645-ui/gununmenusu/releases/latest) sayfasında da bulunur.
+2. Dosyaya dokun. Telefon bilinmeyen kaynaklardan kuruluma izin isterse izin ver. Mağaza dışından kurulan uygulamalarda Android'in “zararlı olabilir” türünde uyarı göstermesi normaldir.
 3. Uygulamayı aç ve bildirim izni sorulursa **İzin ver**'e dokun.
+
+### Kendi derlemeni yapma
+
+- **GitHub Actions ile:** Depoya değişiklik gönderildiğinde (`main` veya `master`) **APK derle** iş akışı çalışır, sürümü otomatik artırır, imzalı APK'yı derler ve Releases'e ekler. Ayrıntılar için [Sürüm yayınlama](#sürüm-yayınlama-geliştirici-için) bölümüne bak.
+- **Android Studio ile:** Projeyi aç, Gradle eşitlemesini bekle, **Build → Build APK(s)** seçeneğini çalıştır.
 
 ## Kullanım
 
@@ -197,21 +192,39 @@ Bilgisayara ek bir program kurmanı gerektirmez.
 5. **Widget ekle:** Ana ekranda boş bir yere uzun bas, **Widget'lar** bölümünden **Günün Menüsü**'nü seç ve yerleştir. Widget'a dokununca uygulama açılır. Boyutunu ihtiyacına göre büyütebilirsin.
 6. **Yeni ay:** Ay değiştiğinde yeni ayın dosyasını yükle. Yüklemezsen o ay için bir kez uyarı alırsın.
 
-İlk açılışta, bildirimlerin zamanında gelmesi için pil optimizasyonunu kapatmanı öneren tek seferlik bir bilgilendirme gösterilir. Bu zorunlu değildir, istediğinde ayarlardaki düğmeyle de yapabilirsin.
+Bildirimlerin zamanında gelmesi için istersen ayarlardaki **Pil optimizasyonu ayarlarını aç** düğmesini kullanabilirsin. İlk açılışta bu konuda bir uyarı gösterilmez.
+
+**Yarının kahvaltısı:** Ayarlarda **Bir gün önceden hatırlat** anahtarını aç ve saati seç. Hafta sonu bildirimleri kapalıysa ertesi günü cumartesi veya pazar olan akşamlar atlanır.
+
+**Güncelleme:** Yeni sürüm varsa ana ekranda mavi bir düğme çıkar. Düğme GitHub sürüm sayfasını açar, oradan APK'yı indirip kurarak güncellersin. **Hakkında → Güncellemeleri denetle** ile elle de kontrol edebilirsin.
 
 ## Gizlilik ve izinler
 
-- Uygulama **internet iznine sahip değildir** ve hiçbir veri toplamaz, göndermez veya paylaşmaz.
-- Yüklediğin menüler ve ayarların yalnızca telefonda, uygulamanın kendi depolama alanında tutulur. Uygulamayı kaldırırsan hepsi silinir.
-- Seçtiğin dosya yalnızca bir kez okunur, dosyanın kopyası saklanmaz. Dosyadan çıkarılan menü bilgisi saklanır.
-
-Kullanılan izinler:
+- Uygulama kişisel veri **toplamaz, göndermez ve paylaşmaz**. Reklam ve izleme yoktur.
+- İnternet izni **yalnızca** GitHub'daki herkese açık sürüm bilgisini okuyup yeni güncelleme olup olmadığını öğrenmek içindir. Menülerin ve ayarların asla internete gönderilmez.
+- Menüler ve ayarlar yalnızca telefonda, uygulamanın kendi depolama alanında tutulur. Uygulamayı kaldırırsan hepsi silinir.
+- Seçtiğin dosya yalnızca bir kez okunur, dosyanın kopyası saklanmaz.
+- Gizlilik politikası uygulamada (**Ayarlar → Gizlilik Politikası**) ve [web sitesinde](https://emirgurgen45060645-ui.github.io/gununmenusu/gizlilik.html) yayınlanır.
 
 | İzin | Neden gerekli |
 |---|---|
 | `POST_NOTIFICATIONS` | Android 13 ve üzerinde bildirim gösterebilmek için. |
-| `RECEIVE_BOOT_COMPLETED` | Telefon yeniden başladığında alarmları yeniden kurabilmek için. |
+| `INTERNET` | Yalnızca yeni sürüm kontrolü için. |
+| `RECEIVE_BOOT_COMPLETED` | Telefon yeniden başladığında alarmları ve kontrolü yeniden kurabilmek için. |
 | `USE_EXACT_ALARM` / `SCHEDULE_EXACT_ALARM` | Bildirimleri seçtiğin saatte, gecikmeden gönderebilmek için. |
+
+## Sürüm yayınlama (geliştirici için)
+
+Bir kerelik kurulum: GitHub'da **Settings → Secrets and variables → Actions** bölümüne imza anahtarının dört sırrını ekle (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`). Anahtar dosyasını ve şifreleri depoya yükleme.
+
+Her güncellemede:
+
+1. `SURUM_NOTLARI.md` dosyasına bu sürümün yeniliklerini kısaca yaz. Metin, uygulamadaki “Yeni güncelleme var” penceresinde ve GitHub sürüm sayfasında görünür.
+2. Yeni dosyaları GitHub'a yükle.
+3. **APK derle** iş akışı sürümü otomatik artırır (1.5 → 1.6 → 1.7), imzalı `Gunun-Menusu.apk` dosyasını derler ve Releases'e ekler. Google Play için `Gunun-Menusu.aab` dosyası Actions çıktılarında bulunur.
+4. Telefonlar günlük kontrolde yeni sürümü görür ve bir kere bildirim gösterir.
+
+Sürüm numarasını elle atlamak istersen `SURUM.txt` dosyasına daha büyük bir numara yaz (örneğin `2.0`). Yalnızca `docs/` klasörü veya `README.md` değişirse derleme çalışmaz.
 
 ## Sorun giderme
 
@@ -237,7 +250,7 @@ Kullanılan izinler:
 - Uygulamayı bir kez açmak widget'ı yeniler. Widget her gece yarısından sonra da kendiliğinden güncellenir. Pil kısıtlaması olan telefonlarda bu gecikebilir.
 
 **Yeni APK'yı eski sürümün üstüne kuramıyorum (imza hatası).**
-- Bu sürümler her derlemede yeni bir geçici (debug) anahtarla imzalanır. Telefon farklı imzayla güncellemeyi reddedebilir. Eski sürümü kaldırıp yenisini kur. Menüleri yeniden yüklemen gerekir.
+- Sürümler sabit bir yayın anahtarıyla imzalanır, bu yüzden güncelleme normalde eski sürümün üstüne kurulur. Eski debug imzalı bir sürümden ilk geçişte (veya imza sırları eklenmeden derlenmiş bir sürümde) Android hata verirse eski sürümü kaldırıp yenisini kur. Menüleri yeniden yüklemen gerekir.
 
 **"Bu ayın menüsü yok" bildirimi alıyorum.**
 - İçinde bulunduğun aya ait menü yüklenmemiş demektir. Yeni ayın dosyasını yüklediğinde bildirimler normal akışına döner.
@@ -253,7 +266,7 @@ Kullanılan izinler:
 | Harici bağımlılık | Yok. Yalnızca Android çerçevesi kullanılır. |
 | Dosya okuma | `.xlsx`, `.ods` ve `.docx` dosyalarının (zip + XML) doğrudan ayrıştırılması, ayraçlı metin okuyucu |
 | Veri saklama | Menüler için JSON dosyası, ayarlar için `SharedPreferences` |
-| Zamanlama | `AlarmManager` ile her öğün ve saat için ayrı alarm |
+| Zamanlama | `AlarmManager` ile her öğün ve saat için ayrı alarm, `JobScheduler` ile günlük güncelleme kontrolü |
 | Tema ve dil | Uygulama içinde seçilir, cihaz ayarlarından bağımsız uygulanır |
 | Widget | `AppWidgetProvider`, gece yarısı yenilemesiyle |
 
@@ -266,7 +279,9 @@ Okuyucu mantığı: Dosya türüne göre hücre tablosuna dönüştürülür. Ar
 ```
 GununMenusu/
 ├── .github/workflows/build.yml      APK'yı otomatik derleyen iş akışı
-├── docs/logo.png                    README logosu
+├── docs/                            Web sitesi (GitHub Pages), gizlilik politikası, yayınlama rehberi
+├── SURUM.txt                        Sürüm numarasının alt sınırı (elle atlamak için)
+├── SURUM_NOTLARI.md                 Bir sonraki sürümün yenilikleri
 ├── app/
 │   ├── build.gradle.kts
 │   └── src/main/
@@ -287,6 +302,8 @@ GununMenusu/
 │       │   ├── Scheduler.kt         Alarm zamanlama
 │       │   ├── Receivers.kt         Alarm ve yeniden başlatma alıcıları
 │       │   ├── Notifier.kt          Bildirim oluşturma
+│       │   ├── Updater.kt           Güncelleme kontrolü (GitHub) ve günlük iş
+│       │   ├── InfoActivities.kt    Hakkında ve Gizlilik Politikası ekranları
 │       │   ├── Widget.kt            Ana ekran widget'ı
 │       │   └── Ui.kt                Ortak arayüz bileşenleri ve renkler
 │       └── res/                     İkonlar, widget düzeni, Türkçe ve İngilizce metinler
@@ -301,10 +318,10 @@ GununMenusu/
 - Eski `.xls`, PDF ve resim dosyaları desteklenmez.
 - Filtreler yalnızca öğle yemeği için çalışır ve yemek adlarını metin olarak eşleştirir. Yazım farkı olan yemek adları eşleşmeyebilir.
 - `.docx` dosyalarında yalnızca tablolar okunur.
-- Mevcut APK `debug` anahtarıyla imzalıdır. Bu, dağıtım için ideal değildir ve güncellemelerin üstüne kurulmasını engelleyebilir.
+- Uygulama yalnızca Android içindir. iOS için sürüm yoktur.
 - Bazı üretici arayüzleri pil kısıtlamaları nedeniyle bildirimleri ve widget yenilemesini geciktirebilir. Bu, uygulamanın dışında kalan bir sistem davranışıdır.
 - Uygulama arayüzü Türkçe ve İngilizce olarak sunulur. Ay ve gün adları seçilen dile göre gösterilir, menü içeriği dosyadaki dilde kalır.
 
-## Lisans
+## Lisans ve telif
 
-Bu proje için henüz bir lisans belirlenmemiştir. Kodu başkalarıyla paylaşmayı veya yayımlamayı düşünüyorsan bir lisans eklemen önerilir.
+© 2026 Emir Gürgen. Tüm hakları saklıdır. Kodu başkalarıyla paylaşmayı veya yayımlamayı düşünüyorsan bir açık kaynak lisansı eklemen önerilir.

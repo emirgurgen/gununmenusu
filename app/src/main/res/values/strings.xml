@@ -18,10 +18,6 @@
     <string name="cancel">Cancel</string>
     <string name="delete_confirm">Delete the menu for %1$s?</string>
 
-    <string name="intro_title">For the best experience</string>
-    <string name="intro_msg">Please turn off battery optimization so notifications arrive on time. This is optional, and you can also do it later from Settings.</string>
-    <string name="intro_open">Open settings</string>
-    <string name="intro_later">Not now</string>
 
     <string name="reading">Reading menu…</string>
     <string name="err_read">Couldn\'t read the file.</string>
@@ -69,10 +65,8 @@
     <string name="filter_dialog_add">Add filter</string>
     <string name="filter_dialog_edit">Edit filter</string>
     <string name="filter_field_keys">Food name</string>
-    <string name="filter_hint_keys">e.g. pudding</string>
-    <string name="filter_keys_help">Separate several foods with commas (e.g. pudding, rice pudding).</string>
+    <string name="filter_keys_help">Separate several foods with commas.</string>
     <string name="filter_field_msg">Notification message</string>
-    <string name="filter_hint_msg">e.g. Pudding today</string>
     <string name="filter_msg_help">If left empty, a default message is used.</string>
     <string name="filter_mode_label">What should it do?</string>
     <string name="filter_mode_only">Notify only when this food is served (no lunch notification on other days)</string>
@@ -83,4 +77,59 @@
     <string name="filter_err_keys">Enter a food name.</string>
     <string name="filter_default_msg">%1$s is on today\'s menu</string>
     <string name="filter_delete_confirm">Delete this filter?</string>
+
+    <string name="section_info">Info</string>
+    <string name="about_title">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_dev_title">Developer</string>
+    <string name="about_dev">Emir Gürgen</string>
+    <string name="about_made">This app was developed and published by Emir Gürgen.</string>
+    <string name="about_desc">Daily Menu lets you follow the monthly meal plan on your phone and get the breakfast, lunch and dinner menu as notifications.</string>
+    <string name="about_safe_title">Is this app safe?</string>
+    <string name="about_safe_text">Yes. The app contains no malware, ads or tracking; it does not access your contacts, photos, location or messages, and it collects no personal data. It uses the internet only to find out whether a new version is available. For apps installed from outside a store, Android commonly shows a “this app may be harmful” style warning; this is because the app is not on Google Play. The source code is publicly available on GitHub.</string>
+    <string name="about_privacy">Privacy Policy</string>
+    <string name="about_website">Website</string>
+    <string name="about_github">GitHub project</string>
+    <string name="about_report">Report a problem</string>
+    <string name="about_check">Check for updates</string>
+    <string name="about_copyright">© 2026 Emir Gürgen. All rights reserved.</string>
+    <string name="main_footer">Made by Emir Gürgen · v%1$s</string>
+
+    <string name="upd_title">A new update is available</string>
+    <string name="upd_msg">Daily Menu version %1$s has been released.\n\nWhat\'s new:\n%2$s</string>
+    <string name="upd_no_notes">See the GitHub page for details.</string>
+    <string name="upd_download">Download</string>
+    <string name="upd_later">Later</string>
+    <string name="upd_notif_title">Update available</string>
+    <string name="upd_notif_text">Daily Menu version %1$s has been released. Open the app to update.</string>
+    <string name="upd_button_title">New version ready: %1$s</string>
+    <string name="upd_button_sub">Go to the GitHub page, download the APK and update</string>
+    <string name="upd_checking">Checking…</string>
+    <string name="upd_up_to_date">Your app is up to date.</string>
+    <string name="upd_failed">Couldn\'t check for updates. Please check your internet connection.</string>
+
+    <string name="eve_title">Remind me the day before</string>
+    <string name="eve_sub">Every evening, get tomorrow\'s breakfast menu.</string>
+    <string name="eve_time_label">Reminder time</string>
+    <string name="eve_notif_title">Tomorrow\'s breakfast menu</string>
+
+    <string name="priv_web">Open web version</string>
+    <string name="priv_updated">Last updated: December 3, 2026</string>
+    <string name="priv_intro">This policy explains how the Daily Menu Android app handles information. The app\'s developer is Emir Gürgen.</string>
+    <string name="priv_h1">1. Data collected</string>
+    <string name="priv_p1">The app does not ask for, collect or send any personal information such as your name, email, phone number, location, contacts or photos to the developer or to any server. There are no ads, analytics or third-party tracking services.</string>
+    <string name="priv_h2">2. Internet use</string>
+    <string name="priv_p2">The app uses its internet permission for one purpose only: reading the public version information on GitHub to find out whether an update is available. This check runs once a day in the background, and when you open the app at most once every few hours; it contains no personal data. As with any internet request, GitHub can see standard connection details such as the IP address of the request, which are subject to GitHub\'s own privacy policy. Your menus and settings are never sent over the internet.</string>
+    <string name="priv_h3">3. Information stored on your device</string>
+    <string name="priv_p3">The menu data you import and your app preferences are stored in the app\'s own private storage on your device. A copy of the source file you pick is not kept; the menu information read from it is saved locally. When you uninstall the app, Android deletes this data.</string>
+    <string name="priv_h4">4. File access</string>
+    <string name="priv_p4">You choose the menu file. The app processes the selected file only to read the menu. It does not request general access to all your files or photos.</string>
+    <string name="priv_h5">5. Permissions</string>
+    <string name="priv_p5">• Notifications: to show meal reminders and the update notice.\n• Internet: only for the new-version check.\n• Run at startup: to set up notification times again after a reboot.\n• Exact alarms: to send notifications at the time you chose.</string>
+    <string name="priv_h6">6. Children\'s privacy</string>
+    <string name="priv_p6">The app does not collect personal information and does not ask its users for any.</string>
+    <string name="priv_h7">7. Changes to this policy</string>
+    <string name="priv_p7">If the app\'s features or data handling change, this policy may be updated. The current policy is published in the app and on the website.</string>
+    <string name="priv_h8">8. Contact</string>
+    <string name="priv_p8">For privacy questions you can reach Emir Gürgen through GitHub Issues.</string>
 </resources>

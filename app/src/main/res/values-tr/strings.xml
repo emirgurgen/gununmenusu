@@ -18,10 +18,6 @@
     <string name="cancel">Vazgeç</string>
     <string name="delete_confirm">%1$s menüsü silinsin mi?</string>
 
-    <string name="intro_title">En iyi deneyim için</string>
-    <string name="intro_msg">Bildirimlerin zamanında gelmesi için pil optimizasyonunu kapatın. Bu zorunlu değildir, istediğinizde Ayarlar\'dan da yapabilirsiniz.</string>
-    <string name="intro_open">Ayarları aç</string>
-    <string name="intro_later">Şimdi değil</string>
 
     <string name="reading">Menü okunuyor…</string>
     <string name="err_read">Dosya okunamadı.</string>
@@ -69,10 +65,8 @@
     <string name="filter_dialog_add">Filtre ekle</string>
     <string name="filter_dialog_edit">Filtreyi düzenle</string>
     <string name="filter_field_keys">Yemek adı</string>
-    <string name="filter_hint_keys">örn. puding</string>
-    <string name="filter_keys_help">Birden fazla yemeği virgülle ayırabilirsin (örn. puding, sütlaç).</string>
+    <string name="filter_keys_help">Birden fazla yemeği virgülle ayırabilirsin.</string>
     <string name="filter_field_msg">Bildirim mesajı</string>
-    <string name="filter_hint_msg">örn. Bugün puding var</string>
     <string name="filter_msg_help">Boş bırakırsan varsayılan bir mesaj yazılır.</string>
     <string name="filter_mode_label">Ne yapsın?</string>
     <string name="filter_mode_only">Sadece bu yemek olduğunda bildir (diğer günler öğle bildirimi gelmez)</string>
@@ -83,4 +77,59 @@
     <string name="filter_err_keys">Yemek adı boş olamaz.</string>
     <string name="filter_default_msg">Bugün %1$s var</string>
     <string name="filter_delete_confirm">Bu filtre silinsin mi?</string>
+
+    <string name="section_info">Bilgi</string>
+    <string name="about_title">Hakkında</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_dev_title">Geliştirici</string>
+    <string name="about_dev">Emir Gürgen</string>
+    <string name="about_made">Bu uygulama Emir Gürgen tarafından geliştirilmiş ve yayınlanmıştır.</string>
+    <string name="about_desc">Günün Menüsü, aylık yemek listesini telefonunda takip etmeni ve sabah, öğle ile akşam menüsünü bildirim olarak almanı sağlar.</string>
+    <string name="about_safe_title">Bu uygulama güvenli mi?</string>
+    <string name="about_safe_text">Evet. Uygulama zararlı yazılım, reklam veya izleme içermez; rehberine, fotoğraflarına, konumuna ya da mesajlarına erişmez ve kişisel veri toplamaz. İnternet bağlantısını yalnızca yeni sürüm olup olmadığını öğrenmek için kullanır. Mağaza dışından kurulan uygulamalarda Android\'in “bu uygulama zararlı olabilir” türünde bir uyarı göstermesi normaldir; bunun nedeni uygulamanın Google Play\'de bulunmamasıdır. Kaynak kodu GitHub\'da herkese açıktır.</string>
+    <string name="about_privacy">Gizlilik Politikası</string>
+    <string name="about_website">Web sitesi</string>
+    <string name="about_github">GitHub projesi</string>
+    <string name="about_report">Sorun bildir</string>
+    <string name="about_check">Güncellemeleri denetle</string>
+    <string name="about_copyright">© 2026 Emir Gürgen. Tüm hakları saklıdır.</string>
+    <string name="main_footer">Emir Gürgen tarafından yapılmıştır · v%1$s</string>
+
+    <string name="upd_title">Yeni güncelleme var</string>
+    <string name="upd_msg">Günün Menüsü %1$s sürümü yayınlandı.\n\nNeler yeni:\n%2$s</string>
+    <string name="upd_no_notes">Ayrıntılar için GitHub sayfasına bakabilirsin.</string>
+    <string name="upd_download">İndir</string>
+    <string name="upd_later">Sonra</string>
+    <string name="upd_notif_title">Güncelleme var</string>
+    <string name="upd_notif_text">Günün Menüsü %1$s sürümü yayınlandı. Güncellemek için uygulamayı aç.</string>
+    <string name="upd_button_title">Yeni sürüm hazır: %1$s</string>
+    <string name="upd_button_sub">GitHub sayfasına git, APK\'yı indir ve güncelle</string>
+    <string name="upd_checking">Denetleniyor…</string>
+    <string name="upd_up_to_date">Uygulaman güncel.</string>
+    <string name="upd_failed">Güncelleme kontrol edilemedi. İnternet bağlantını kontrol et.</string>
+
+    <string name="eve_title">Bir gün önceden hatırlat</string>
+    <string name="eve_sub">Her akşam, yarının kahvaltı menüsünü bildirir.</string>
+    <string name="eve_time_label">Hatırlatma saati</string>
+    <string name="eve_notif_title">Yarının kahvaltı menüsü</string>
+
+    <string name="priv_web">Web sürümünü aç</string>
+    <string name="priv_updated">Son güncelleme: 3 Aralık 2026</string>
+    <string name="priv_intro">Bu politika, Günün Menüsü Android uygulamasının bilgilerini nasıl işlediğini açıklar. Uygulamanın geliştiricisi Emir Gürgen\'dir.</string>
+    <string name="priv_h1">1. Toplanan veriler</string>
+    <string name="priv_p1">Uygulama senden ad, e-posta, telefon numarası, konum, rehber veya fotoğraf gibi hiçbir kişisel bilgi istemez, toplamaz ve geliştiriciye ya da herhangi bir sunucuya göndermez. Reklam, analiz veya üçüncü taraf izleme hizmeti yoktur.</string>
+    <string name="priv_h2">2. İnternet kullanımı</string>
+    <string name="priv_p2">Uygulama internet iznini yalnızca tek bir amaçla kullanır: GitHub\'daki herkese açık sürüm bilgisini okuyup yeni güncelleme olup olmadığını öğrenmek. Bu kontrol arka planda günde bir kez, uygulamayı açtığında ise en fazla birkaç saatte bir yapılır ve kişisel veri içermez. Her internet isteğinde olduğu gibi GitHub, isteğin IP adresi gibi standart bağlantı bilgilerini görebilir; bu bilgiler GitHub\'ın kendi gizlilik politikasına tabidir. Menülerin ve ayarların hiçbir zaman internete gönderilmez.</string>
+    <string name="priv_h3">3. Cihazda saklanan bilgiler</string>
+    <string name="priv_p3">İçe aktardığın menü bilgileri ve uygulama tercihleri, uygulamanın kendi yerel depolama alanında cihazında saklanır. Seçtiğin kaynak dosyanın kopyası saklanmaz; dosyadan okunan menü bilgileri yerel olarak kaydedilir. Uygulamayı kaldırdığında bu veriler Android tarafından silinir.</string>
+    <string name="priv_h4">4. Dosya erişimi</string>
+    <string name="priv_p4">Menü dosyasını sen seçersin. Uygulama seçilen dosyayı yalnızca menü içeriğini okumak için işler. Tüm dosyalarına veya fotoğraflarına genel erişim istemez.</string>
+    <string name="priv_h5">5. İzinler</string>
+    <string name="priv_p5">• Bildirim: Öğün hatırlatmalarını ve güncelleme haberini göstermek için.\n• İnternet: Yalnızca yeni sürüm kontrolü için.\n• Başlangıçta çalıştırma: Telefon yeniden başlayınca bildirim zamanlarını yeniden kurmak için.\n• Kesin alarm: Bildirimleri seçtiğin saatte gönderebilmek için.</string>
+    <string name="priv_h6">6. Çocukların gizliliği</string>
+    <string name="priv_p6">Uygulama kişisel bilgi toplamaz ve kullanıcılarından kişisel bilgi talep etmez.</string>
+    <string name="priv_h7">7. Politika değişiklikleri</string>
+    <string name="priv_p7">Uygulamanın işlevleri veya veri işleme biçimi değişirse bu politika güncellenebilir. Güncel politika uygulamada ve web sitesinde yayımlanır.</string>
+    <string name="priv_h8">8. İletişim</string>
+    <string name="priv_p8">Gizlilikle ilgili soruların için GitHub Issues üzerinden Emir Gürgen\'e ulaşabilirsin.</string>
 </resources>

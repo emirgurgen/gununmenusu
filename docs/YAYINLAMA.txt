@@ -1,16 +1,29 @@
-GUNUN MENUSU - GITHUB PAGES KURULUMU
+GUNUN MENUSU - YAYINLAMA REHBERI
+=================================
+Depo: https://github.com/emirgurgen45060645-ui/gununmenusu
+Site: https://emirgurgen45060645-ui.github.io/gununmenusu/
 
-1) Bu docs klasorunun icerigini GitHub deposundaki docs/ klasorune yukle.
-   Depo: https://github.com/emirgurgen45060645-ui/gununmenusu
-2) GitHub deposunda Settings > Pages bolumune gir.
-3) Build and deployment > Deploy from a branch sec.
-4) Branch: main, Folder: /docs secip Save'e bas.
-5) Birkaç dakika sonra site su adreste yayinlanir:
-   https://emirgurgen45060645-ui.github.io/gununmenusu/
+A) BIR KERELIK KURULUM
+1) Imza anahtari: "imza-anahtari" klasorundeki SIFRELER.txt dosyasini ac.
+   GitHub > depo > Settings > Secrets and variables > Actions > New repository secret
+   ile 4 sirri ekle: KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD, KEYSTORE_BASE64.
+   (Bu dosyalari ve .keystore'u depoya YUKLEME.)
+2) Web sitesi: Settings > Pages > Deploy from a branch > Branch: main, Folder: /docs > Save.
 
-APK BUTONU:
-Ana sayfadaki APK baglantisi GitHub Releases > Latest sayfasina gider.
-Indirme calismasi icin GitHub'da Releases > Create a new release ile bir surum olusturup APK dosyasini release asset olarak ekle.
+B) YENI SURUM CIKARMA (her guncellemede)
+1) SURUM_NOTLARI.md dosyasini ac ve bu surumde neler degistigini kisaca yaz
+   (uygulamadaki "Yeni guncelleme var" penceresinde bu metin gorunur).
+2) Yeni dosyalari GitHub'a yukle (main dali).
+3) GitHub Actions otomatik calisir: surumu artirir (1.5 -> 1.6 -> 1.7),
+   imzali APK'yi derler ve Releases'e "Gunun-Menusu.apk" olarak ekler.
+4) Telefonlardaki uygulama gunluk kontrolde yeni surumu gorur, bir kere bildirim gonderir.
+   Web sitesindeki "APK'yi indir" dugmesi hep en son APK'yi indirir.
+Surum numarasini elle atlamak istersen (ornek 2.0): SURUM.txt icine 2.0 yaz.
+Sadece docs/ klasoru veya README.md degisirse derleme calismaz.
 
-ONEMLI:
-Mevcut Actions is akisi app-debug.apk uretiyor. Debug APK her derlemede farkli gecici imza ile imzalanabildigi icin kalici guncelleme dagitimi icin uygun degildir. Herkese acik surum cikarmadan once sabit bir release imzalama anahtari olusturup guvenli sekilde saklamak ve release APK/AAB uretmek gerekir. Imza anahtarini veya sifresini GitHub'a acik olarak yukleme.
+C) ONEMLI
+- Ayni imza anahtariyla imzalanan surumler birbirinin ustune guncellenir.
+  Anahtari kaybedersen guncelleme yapilamaz; yedegini sakla.
+- Sirlar eklenmeden derleme yine calisir ama gecici debug imzasi kullanilir;
+  bu APK sonraki surumun ustune kurulamayabilir.
+- Gunun-Menusu.aab dosyasi (Google Play icin) Actions > ilgili calisma > Artifacts altindadir.

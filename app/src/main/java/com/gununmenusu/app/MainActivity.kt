@@ -16,6 +16,7 @@ import java.time.YearMonth
 
 class MainActivity : BaseActivity() {
     private lateinit var monthsBox: LinearLayout
+    private lateinit var updateBox: LinearLayout
     private val PICK = 1
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,30 +30,50 @@ class MainActivity : BaseActivity() {
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 2)
-        } else {
-            maybeShowIntro()
         }
-    }
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        maybeShowIntro()
     }
 
     override fun onResume() {
         super.onResume()
         if (::monthsBox.isInitialized) refresh()
+        checkUpdates()
     }
 
-    private fun maybeShowIntro() {
-        if (Prefs.introShown(this)) return
-        Prefs.setIntroShown(this)
-        AlertDialog.Builder(this, dialogTheme())
-            .setTitle(R.string.intro_title)
-            .setMessage(R.string.intro_msg)
-            .setPositiveButton(R.string.intro_open) { _, _ -> openBatterySettings() }
-            .setNegativeButton(R.string.intro_later, null)
-            .show()
+    /**
+     * Güncelleme kontrolü: ağa en fazla 6 saatte bir çıkılır, aradaki açılışlarda kayıtlı bilgi kullanılır.
+     * Yeni sürüm için "güncelleme var" penceresi yalnızca bir kere gösterilir.
+     */
+    private fun checkUpdates() {
+        Updater.schedule(this)
+        val now = System.currentTimeMillis()
+        if (now - Prefs.lastCheck(this) > 6L * 60 * 60 * 1000) {
+            Thread {
+                Updater.refresh(applicationContext)
+                runOnUiThread { afterUpdateCheck() }
+            }.start()
+        } else {
+            afterUpdateCheck()
+        }
+    }
+
+    private fun afterUpdateCheck() {
+        if (isFinishing || isDestroyed) return
+        renderUpdate()
+        val v = Updater.available(this) ?: return
+        if (Prefs.dialogVersion(this) == v) return
+        Prefs.setDialogVersion(this, v)
+        Prefs.setNotifiedVersion(this, v) // pencereyi gördü, ayrıca bildirim gelmesin
+        Updater.showDialog(this)
+    }
+
+    private fun renderUpdate() {
+        updateBox.removeAllViews()
+        val v = Updater.available(this) ?: return
+        updateBox.addView(
+            tile(this, "\u2B07\uFE0F", getString(R.string.upd_button_title, v), getString(R.string.upd_button_sub), UiColors.BLUE) {
+                openUrl(Updater.downloadUrl(this))
+            }
+        )
     }
 
     private fun buildUi(): LinearLayout {
@@ -66,6 +87,9 @@ class MainActivity : BaseActivity() {
         root.addView(headerBar(this, getString(R.string.app_name), fmtDay(loc, today) + " " + today.year, null, gear))
 
         val content = contentBox(this)
+        updateBox = LinearLayout(this)
+        updateBox.orientation = LinearLayout.VERTICAL
+        content.addView(updateBox)
         content.addView(
             tile(this, "\uD83D\uDCC5", getString(R.string.tile_monthly), getString(R.string.tile_monthly_sub), UiColors.GREEN) {
                 startActivity(Intent(this, MonthlyActivity::class.java))
@@ -104,6 +128,20 @@ class MainActivity : BaseActivity() {
         monthsBox = LinearLayout(this)
         monthsBox.orientation = LinearLayout.VERTICAL
         content.addView(monthsBox)
+
+        val about = tv(this, getString(R.string.main_footer, Updater.currentVersion(this)), 12f, UiColors.SUBTEXT, false)
+        about.gravity = Gravity.CENTER
+        about.layoutParams = LinearLayout.LayoutParams(MATCH, WRAP)
+        about.setPadding(0, dp(22), 0, dp(6))
+        about.setOnClickListener { startActivity(Intent(this, AboutActivity::class.java)) }
+        content.addView(about)
+
+        val privacy = tv(this, getString(R.string.about_privacy), 12f, UiColors.ACCENT_TEXT, true)
+        privacy.gravity = Gravity.CENTER
+        privacy.layoutParams = LinearLayout.LayoutParams(MATCH, WRAP)
+        privacy.setPadding(0, dp(6), 0, dp(6))
+        privacy.setOnClickListener { startActivity(Intent(this, PrivacyActivity::class.java)) }
+        content.addView(privacy)
 
         root.addView(scrollWith(this, content))
         return root

@@ -26,6 +26,39 @@ object Scheduler {
 
     fun scheduleAll(ctx: Context) {
         for (m in Meals.ALL) schedule(ctx, m)
+        scheduleEve(ctx)
+    }
+
+    private const val EVE_CODE = 9001
+
+    private fun evePending(ctx: Context): PendingIntent =
+        PendingIntent.getBroadcast(
+            ctx, EVE_CODE, Intent(ctx, EveAlarmReceiver::class.java),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+
+    private fun isWeekend(t: LocalDateTime) =
+        t.dayOfWeek == DayOfWeek.SATURDAY || t.dayOfWeek == DayOfWeek.SUNDAY
+
+    /** "Yarının kahvaltısı" hatırlatması için bir sonraki alarmı kurar (kapalıysa iptal eder). */
+    fun scheduleEve(ctx: Context) {
+        val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val pi = evePending(ctx)
+        am.cancel(pi)
+        if (!Prefs.eveEnabled(ctx)) return
+        val minute = Prefs.eveTime(ctx)
+        var t = LocalDate.now().atTime(minute / 60, minute % 60)
+        if (!t.isAfter(LocalDateTime.now())) t = t.plusDays(1)
+        // Hafta sonu kapalıysa, ertesi günü cumartesi/pazar olan akşamlar atlanır
+        if (!Prefs.weekend(ctx)) {
+            while (isWeekend(t.plusDays(1))) t = t.plusDays(1)
+        }
+        val at = t.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
+            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+        } else {
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+        }
     }
 
     /** Bir öğünün tüm alarmlarını baştan kurar (kapalıysa hepsini iptal eder). */

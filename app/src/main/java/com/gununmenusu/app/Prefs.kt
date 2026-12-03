@@ -57,6 +57,30 @@ object Prefs {
     fun introShown(c: Context) = sp(c).getBoolean("intro_shown", false)
     fun setIntroShown(c: Context) = sp(c).edit().putBoolean("intro_shown", true).apply()
 
+    // --- Güncelleme kontrolü ---
+    fun lastCheck(c: Context): Long = sp(c).getLong("upd_last", 0L)
+    fun setLastCheck(c: Context, v: Long) = sp(c).edit().putLong("upd_last", v).apply()
+    fun updateVersion(c: Context): String = sp(c).getString("upd_ver", "") ?: ""
+    fun updateNotes(c: Context): String = sp(c).getString("upd_notes", "") ?: ""
+    fun updateUrl(c: Context): String = sp(c).getString("upd_url", "") ?: ""
+    fun setUpdate(c: Context, v: String, notes: String, url: String) =
+        sp(c).edit().putString("upd_ver", v).putString("upd_notes", notes).putString("upd_url", url).apply()
+    fun clearUpdate(c: Context) =
+        sp(c).edit().remove("upd_ver").remove("upd_notes").remove("upd_url").apply()
+    /** Bildirimi gönderilmiş sürüm (aynı sürüm için bir kere bildirim). */
+    fun notifiedVersion(c: Context): String = sp(c).getString("upd_notified", "") ?: ""
+    fun setNotifiedVersion(c: Context, v: String) = sp(c).edit().putString("upd_notified", v).apply()
+    /** Açılışta penceresi gösterilmiş sürüm (aynı sürüm için bir kere pencere). */
+    fun dialogVersion(c: Context): String = sp(c).getString("upd_dialog", "") ?: ""
+    fun setDialogVersion(c: Context, v: String) = sp(c).edit().putString("upd_dialog", v).apply()
+
+    // --- Bir gün önceden "yarının kahvaltısı" hatırlatması ---
+    fun eveEnabled(c: Context) = sp(c).getBoolean("eve_on", true)
+    fun setEveEnabled(c: Context, v: Boolean) = sp(c).edit().putBoolean("eve_on", v).apply()
+    /** Gün içindeki dakika. Varsayılan 20:00. */
+    fun eveTime(c: Context): Int = sp(c).getInt("eve_time", 20 * 60)
+    fun setEveTime(c: Context, v: Int) = sp(c).edit().putInt("eve_time", v).apply()
+
     /** "system", "light" veya "dark" */
     fun theme(c: Context): String = sp(c).getString("theme", "system") ?: "system"
     fun setTheme(c: Context, v: String) = sp(c).edit().putString("theme", v).apply()

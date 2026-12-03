@@ -129,10 +129,8 @@ class FilterActivity : BaseActivity() {
 
         form.addView(tv(this, getString(R.string.filter_field_keys), 14f, UiColors.SUBTEXT, true))
         val keysEdit = EditText(this)
-        keysEdit.hint = getString(R.string.filter_hint_keys)
         keysEdit.setText(cur?.keys ?: "")
         keysEdit.setTextColor(UiColors.TEXT)
-        keysEdit.setHintTextColor(UiColors.SUBTEXT)
         keysEdit.inputType = InputType.TYPE_CLASS_TEXT
         keysEdit.setSingleLine(true)
         form.addView(keysEdit)
@@ -142,10 +140,8 @@ class FilterActivity : BaseActivity() {
 
         form.addView(tv(this, getString(R.string.filter_field_msg), 14f, UiColors.SUBTEXT, true))
         val msgEdit = EditText(this)
-        msgEdit.hint = getString(R.string.filter_hint_msg)
         msgEdit.setText(cur?.msg ?: "")
         msgEdit.setTextColor(UiColors.TEXT)
-        msgEdit.setHintTextColor(UiColors.SUBTEXT)
         msgEdit.inputType = InputType.TYPE_CLASS_TEXT
         form.addView(msgEdit)
         val msgHelp = tv(this, getString(R.string.filter_msg_help), 12f, UiColors.SUBTEXT, false)

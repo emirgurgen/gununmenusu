@@ -1,0 +1,6 @@
+- İlk açılıştaki pil optimizasyonu bildirimi kaldırıldı
+- Yeni: Hakkında ve Gizlilik Politikası ekranları
+- Yeni: Bir gün önceden yarının kahvaltı menüsü bildirimi (saati ayarlardan seçilir)
+- Yeni: Güncelleme gelince uygulamada bildirim ve indirme düğmesi
+- Filtre ekranındaki gri örnek yazılar kaldırıldı
+- APK artık imzalı ve Gunun-Menusu.apk adıyla yayınlanır
