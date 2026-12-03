@@ -1,16 +1,29 @@
 package com.gununmenusu.app
 
 import android.content.Context
+import java.security.MessageDigest
 
 object DessertStore {
     private fun sp(c: Context) = c.getSharedPreferences("ayarlar", Context.MODE_PRIVATE)
 
+    // Açık kaynak kodda PIN'in düz metin görünmemesi için tuzlanmış (salted) SHA-256 özeti saklanır
+    private const val PIN_SALT = "GununMenusu_Secret_Salt_v1#"
+    private const val PIN_HASH = "e7908f90c3f63a84f3620778f90f452d265a6e4c0631954621116c218377c97a"
+
     const val DEFAULT_KEYWORDS = "sütlaç, puding, baklava, kazandibi, revani, şekerpare, kadayıf, helva, aşure, kek, brownie, profiterol, trileçe, tiramisu, güllaç, muhallebi, keşkül, supangle, tulumba, lokma, künefe, irmik, ekler, waffle, dondurma, komposto, hoşaf"
     const val DEFAULT_EXCLUDES = ""
 
-    fun pin(c: Context): String = sp(c).getString("dessert_pin", "") ?: ""
-    fun hasPin(c: Context): Boolean = pin(c).isNotEmpty()
-    fun setPin(c: Context, v: String) = sp(c).edit().putString("dessert_pin", v.trim()).apply()
+    fun isUnlocked(c: Context): Boolean = sp(c).getBoolean("dessert_unlocked", false)
+    fun setUnlocked(c: Context, v: Boolean) = sp(c).edit().putBoolean("dessert_unlocked", v).apply()
+
+    fun verifyPin(rawPin: String): Boolean {
+        val clean = rawPin.trim()
+        if (clean.isEmpty()) return false
+        val bytes = MessageDigest.getInstance("SHA-256")
+            .digest((PIN_SALT + clean).toByteArray(Charsets.UTF_8))
+        val hex = bytes.joinToString("") { "%02x".format(it) }
+        return hex == PIN_HASH
+    }
 
     fun enabled(c: Context): Boolean = sp(c).getBoolean("dessert_on", false)
     fun setEnabled(c: Context, v: Boolean) = sp(c).edit().putBoolean("dessert_on", v).apply()
@@ -27,7 +40,7 @@ object DessertStore {
 
 object DessertAnalyzer {
     private fun norm(s: String): String =
-        Text.fold(s).replace(Regex("[^A-Z0-9\s]"), " ").replace(Regex("\s+"), " ").trim()
+        Text.fold(s).replace(Regex("[^A-Z0-9\\s]"), " ").replace(Regex("\\s+"), " ").trim()
 
     private fun tokenize(normStr: String): List<String> =
         if (normStr.isEmpty()) emptyList() else normStr.split(" ")
@@ -67,7 +80,6 @@ object DessertAnalyzer {
             if (kwTokens.size == 1) {
                 if (lineTokens.contains(kwTokens[0])) return lastLine
             } else {
-                // Çok kelimeli tatlı adı için ardışık tam kelime eşleşmesi
                 for (i in 0..(lineTokens.size - kwTokens.size)) {
                     var ok = true
                     for (j in kwTokens.indices) {
