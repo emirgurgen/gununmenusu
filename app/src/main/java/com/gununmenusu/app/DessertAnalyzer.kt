@@ -6,7 +6,7 @@ import java.security.MessageDigest
 object DessertStore {
     private fun sp(c: Context) = c.getSharedPreferences("ayarlar", Context.MODE_PRIVATE)
 
-    // Açık kaynak kodda PIN'in düz metin görünmemesi için tuzlanmış (salted) SHA-256 özeti saklanır
+    // PIN açık kaynak kodda düz metin görünmesin diye tuzlanmış (salted) SHA-256 özeti saklanır
     private const val PIN_SALT = "GununMenusu_Secret_Salt_v1#"
     private const val PIN_HASH = "e7908f90c3f63a84f3620778f90f452d265a6e4c0631954621116c218377c97a"
 
@@ -21,8 +21,7 @@ object DessertStore {
         if (clean.isEmpty()) return false
         val bytes = MessageDigest.getInstance("SHA-256")
             .digest((PIN_SALT + clean).toByteArray(Charsets.UTF_8))
-        val hex = bytes.joinToString("") { "%02x".format(it) }
-        return hex == PIN_HASH
+        return bytes.joinToString("") { "%02x".format(it) } == PIN_HASH
     }
 
     fun enabled(c: Context): Boolean = sp(c).getBoolean("dessert_on", false)
@@ -48,10 +47,6 @@ object DessertAnalyzer {
     private fun parseList(raw: String): List<String> =
         raw.split(',', ';', '\n').map { norm(it) }.filter { it.isNotEmpty() }
 
-    /**
-     * Yalnızca öğle yemeği listesinin en son satırına bakar.
-     * Tatlı tespit edilirse o satırın metnini döner; tespit edilmezse null döner.
-     */
     fun detectLunchDessert(ctx: Context, lunchItems: List<String>): String? {
         if (lunchItems.isEmpty()) return null
         val lastLine = lunchItems.last().trim()
@@ -60,18 +55,15 @@ object DessertAnalyzer {
         val normLine = norm(lastLine)
         if (normLine.isEmpty()) return null
 
-        // 3. Hariç tutulanlar kontrolü (ifade satırda geçiyorsa tatlı sayılmaz)
         val excludes = parseList(DessertStore.excludes(ctx))
         for (ex in excludes) {
             if (normLine.contains(ex)) return null
         }
 
-        // 1. Otomatik liste: içinde "tatlı" veya "pasta" geçenler (büyük/küçük harf ve Türkçe karakter duyarsız)
         if (normLine.contains("TATLI") || normLine.contains("PASTA")) {
             return lastLine
         }
 
-        // 2. Düzenlenebilir liste: tam kelime veya tam kelime grubu eşleşmesi ("kek", "kekik" ile eşleşmez)
         val lineTokens = tokenize(normLine)
         val keywords = parseList(DessertStore.keywords(ctx))
         for (kw in keywords) {
