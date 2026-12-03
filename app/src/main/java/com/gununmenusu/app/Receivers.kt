@@ -50,6 +50,18 @@ class AlarmReceiver : BroadcastReceiver() {
             )
         }
 
+        // Gizli Tatlı Analizi: aktifse normal öğle bildirimlerinin yerine geçer ve yalnızca öğle yemeğinin son satırına bakar
+        if (meal == "o" && DessertStore.enabled(ctx)) {
+            val dessert = DessertAnalyzer.detectLunchDessert(ctx, items)
+            if (dessert != null) {
+                val custom = DessertStore.customMsg(ctx)
+                val title = if (custom.isNotBlank()) custom else lc.getString(R.string.dessert_default_msg, dessert)
+                val body = if (custom.isNotBlank()) dessert else items.joinToString(" • ")
+                Notifier.show(ctx, 75000 + minute, title, body)
+            }
+            return
+        }
+
         // Filtreler yalnızca öğle yemeği için geçerlidir
         if (meal == "o" && FilterStore.masterOn(ctx)) {
             val rules = FilterStore.load(ctx).filter { it.enabled }

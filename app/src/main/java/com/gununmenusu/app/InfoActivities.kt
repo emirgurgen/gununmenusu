@@ -1,8 +1,13 @@
 package com.gununmenusu.app
 
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.view.Gravity
+import android.view.WindowManager
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -27,6 +32,9 @@ private fun safeCard(act: BaseActivity): LinearLayout {
 }
 
 class AboutActivity : BaseActivity() {
+    private var tapCount = 0
+    private var lastTapMs = 0L
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val root = pageRoot(this)
@@ -44,6 +52,8 @@ class AboutActivity : BaseActivity() {
         content.addView(centered(tv(this, getString(R.string.app_name), 24f, UiColors.TEXT, true)))
         val ver = centered(tv(this, getString(R.string.about_version, Updater.currentVersion(this)), 14f, UiColors.SUBTEXT, false))
         ver.setPadding(0, dp(2), 0, dp(16))
+        ver.isClickable = true
+        ver.setOnClickListener { onVersionTap() }
         content.addView(ver)
 
         val dev = cardView(this)
@@ -69,8 +79,6 @@ class AboutActivity : BaseActivity() {
         content.addView(rowCard(this, getString(R.string.about_github), null) { openUrl(Updater.REPO_URL) })
         content.addView(rowCard(this, getString(R.string.about_report), null) { openUrl(Updater.ISSUES_URL) })
 
-        content.addView(pillButton(this, getString(R.string.about_check), UiColors.ACCENT) { checkNow() })
-
         val c = centered(tv(this, getString(R.string.about_copyright), 12f, UiColors.SUBTEXT, false))
         c.setPadding(0, dp(12), 0, 0)
         content.addView(c)
@@ -79,21 +87,63 @@ class AboutActivity : BaseActivity() {
         setContentView(root)
     }
 
-    private fun checkNow() {
-        Toast.makeText(this, R.string.upd_checking, Toast.LENGTH_SHORT).show()
-        Thread {
-            val ok = Updater.refresh(applicationContext)
-            runOnUiThread {
-                if (isFinishing || isDestroyed) return@runOnUiThread
-                if (!ok) {
-                    Toast.makeText(this, R.string.upd_failed, Toast.LENGTH_LONG).show()
-                } else if (Updater.available(this) != null) {
-                    Updater.showDialog(this)
+    private fun onVersionTap() {
+        val now = System.currentTimeMillis()
+        if (now - lastTapMs > 1500L) {
+            tapCount = 0
+        }
+        lastTapMs = now
+        tapCount++
+        if (tapCount >= 7) {
+            tapCount = 0
+            openSecretDessertScreen()
+        }
+    }
+
+    private fun openSecretDessertScreen() {
+        val isSetup = !DessertStore.hasPin(this)
+        val box = LinearLayout(this)
+        box.orientation = LinearLayout.VERTICAL
+        box.setPadding(dp(20), dp(12), dp(20), dp(4))
+
+        val input = EditText(this)
+        input.hint = getString(R.string.dessert_pin_hint)
+        input.inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+        input.setTextColor(UiColors.TEXT)
+        box.addView(input)
+
+        val dlg = AlertDialog.Builder(this, dialogTheme())
+            .setTitle(if (isSetup) R.string.dessert_pin_setup_title else R.string.dessert_pin_enter_title)
+            .setMessage(if (isSetup) R.string.dessert_pin_setup_msg else R.string.dessert_pin_enter_msg)
+            .setView(box)
+            .setPositiveButton(R.string.filter_save, null)
+            .setNegativeButton(R.string.cancel, null)
+            .create()
+        dlg.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
+        dlg.setOnShowListener {
+            dlg.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                val entered = input.text.toString().trim()
+                if (isSetup) {
+                    if (entered.length < 4) {
+                        Toast.makeText(this, R.string.dessert_pin_err_short, Toast.LENGTH_SHORT).show()
+                        return@setOnClickListener
+                    }
+                    DessertStore.setPin(this, entered)
+                    dlg.dismiss()
+                    startActivity(Intent(this, DessertActivity::class.java))
                 } else {
-                    Toast.makeText(this, R.string.upd_up_to_date, Toast.LENGTH_LONG).show()
+                    if (entered == DessertStore.pin(this)) {
+                        dlg.dismiss()
+                        startActivity(Intent(this, DessertActivity::class.java))
+                    } else {
+                        Toast.makeText(this, R.string.dessert_pin_err_wrong, Toast.LENGTH_SHORT).show()
+                        input.setText("")
+                    }
                 }
             }
-        }.start()
+        }
+        dlg.show()
+        input.requestFocus()
     }
 }
 

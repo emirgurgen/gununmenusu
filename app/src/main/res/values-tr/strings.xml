@@ -128,4 +128,29 @@
     <string name="priv_p7">Uygulamanın işlevleri veya veri işleme biçimi değişirse bu politika güncellenebilir. Güncel politika uygulamada ve web sitesinde yayımlanır.</string>
     <string name="priv_h8">8. İletişim</string>
     <string name="priv_p8">Gizlilikle ilgili soruların için GitHub Issues üzerinden Emir Gürgen\'e ulaşabilirsin.</string>
+
+    <string name="dessert_title">Tatlı Analizi</string>
+    <string name="dessert_pin_setup_title">PIN Belirle</string>
+    <string name="dessert_pin_setup_msg">Gizli tatlı analizi ekranını korumak için en az 4 haneli bir PIN numarası belirle.</string>
+    <string name="dessert_pin_enter_title">PIN Girin</string>
+    <string name="dessert_pin_enter_msg">Devam etmek için PIN numaranızı girin.</string>
+    <string name="dessert_pin_hint">PIN (en az 4 rakam)</string>
+    <string name="dessert_pin_err_short">PIN en az 4 rakam olmalıdır.</string>
+    <string name="dessert_pin_err_wrong">Hatalı PIN.</string>
+    <string name="dessert_pin_change">PIN numarasını değiştir</string>
+    <string name="dessert_pin_changed">PIN güncellendi.</string>
+    <string name="dessert_master">Tatlı analizini kullan</string>
+    <string name="dessert_note">Bu özellik yalnızca öğle yemeğinin en alt satırını tarar. Sabah ve akşam menüleri taranmaz. Aktif olduğunda normal öğle bildirimlerinin yerine geçer ve yalnızca tatlı çıktığında bildirim gönderir.</string>
+    <string name="dessert_auto_title">1. Otomatik algılama</string>
+    <string name="dessert_auto_desc">Öğle menüsünün en alt satırında “tatlı” veya “pasta” kelimesi geçiyorsa (ör. Süt Tatlısı, Yaş Pasta, Çikolatalı Pasta) otomatik olarak tatlı sayılır.</string>
+    <string name="dessert_keywords_title">2. Tatlı kelimeleri (düzenlenebilir)</string>
+    <string name="dessert_keywords_help">Otomatik yakalanmayan tatlı adlarını virgülle ayırarak yaz (tam kelime eşleşmesi yapılır, ör. “kek” kelimesi “kekik” ile eşleşmez).</string>
+    <string name="dessert_exclude_title">3. Hariç tutulanlar</string>
+    <string name="dessert_exclude_help">Yanlışlıkla tatlı sayılan ifadeleri virgülle ayırarak yaz (ör. tatlı mısır, tatlı patates, penne pasta).</string>
+    <string name="dessert_msg_title">Bildirim mesajı</string>
+    <string name="dessert_msg_help">Boş bırakırsan varsayılan mesaj gönderilir.</string>
+    <string name="dessert_default_msg">Bugün tatlı var: %1$s</string>
+    <string name="dessert_save">Ayarları Kaydet</string>
+    <string name="dessert_saved">Tatlı analizi ayarları kaydedildi.</string>
+    <string name="dessert_reset">Varsayılan listeye dön</string>
 </resources>

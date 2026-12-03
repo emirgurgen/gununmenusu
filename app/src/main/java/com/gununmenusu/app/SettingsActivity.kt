@@ -9,6 +9,7 @@ import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
 import java.util.Locale
 
 class SettingsActivity : BaseActivity() {
@@ -80,6 +81,12 @@ class SettingsActivity : BaseActivity() {
         content.addView(rowCard(ctx, getString(R.string.about_privacy), null) {
             startActivity(Intent(ctx, PrivacyActivity::class.java))
         })
+
+        val chkBtn = pillButton(ctx, getString(R.string.about_check), UiColors.ACCENT) { checkNow() }
+        val clp = LinearLayout.LayoutParams(MATCH, WRAP)
+        clp.setMargins(0, dp(8), 0, dp(10))
+        chkBtn.layoutParams = clp
+        content.addView(chkBtn)
 
         root.addView(scrollWith(ctx, content))
         setContentView(root)
@@ -251,5 +258,22 @@ class SettingsActivity : BaseActivity() {
         val a = if (enabled) 1f else 0.35f
         box.alpha = a
         add.alpha = a
+    }
+
+    private fun checkNow() {
+        Toast.makeText(this, R.string.upd_checking, Toast.LENGTH_SHORT).show()
+        Thread {
+            val ok = Updater.refresh(applicationContext)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (!ok) {
+                    Toast.makeText(this, R.string.upd_failed, Toast.LENGTH_LONG).show()
+                } else if (Updater.available(this) != null) {
+                    Updater.showDialog(this)
+                } else {
+                    Toast.makeText(this, R.string.upd_up_to_date, Toast.LENGTH_LONG).show()
+                }
+            }
+        }.start()
     }
 }

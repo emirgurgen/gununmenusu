@@ -128,4 +128,29 @@
     <string name="priv_p7">If the app\'s features or data handling change, this policy may be updated. The current policy is published in the app and on the website.</string>
     <string name="priv_h8">8. Contact</string>
     <string name="priv_p8">For privacy questions you can reach Emir Gürgen through GitHub Issues.</string>
+
+    <string name="dessert_title">Dessert Analyzer</string>
+    <string name="dessert_pin_setup_title">Set PIN</string>
+    <string name="dessert_pin_setup_msg">Set a PIN of at least 4 digits to protect the hidden dessert analyzer screen.</string>
+    <string name="dessert_pin_enter_title">Enter PIN</string>
+    <string name="dessert_pin_enter_msg">Enter your PIN to continue.</string>
+    <string name="dessert_pin_hint">PIN (at least 4 digits)</string>
+    <string name="dessert_pin_err_short">PIN must be at least 4 digits.</string>
+    <string name="dessert_pin_err_wrong">Incorrect PIN.</string>
+    <string name="dessert_pin_change">Change PIN</string>
+    <string name="dessert_pin_changed">PIN updated.</string>
+    <string name="dessert_master">Use dessert analyzer</string>
+    <string name="dessert_note">This feature only scans the last line of the lunch menu. Breakfast and dinner are never scanned. When active, it replaces normal lunch notifications and notifies only when dessert is served.</string>
+    <string name="dessert_auto_title">1. Automatic detection</string>
+    <string name="dessert_auto_desc">If the last line of lunch contains “tatlı” or “pasta”, it is automatically detected as dessert.</string>
+    <string name="dessert_keywords_title">2. Dessert keywords (editable)</string>
+    <string name="dessert_keywords_help">Separate dessert names with commas (whole-word matching applies).</string>
+    <string name="dessert_exclude_title">3. Excluded terms</string>
+    <string name="dessert_exclude_help">Separate false-positive phrases with commas (e.g. tatlı mısır, penne pasta).</string>
+    <string name="dessert_msg_title">Notification message</string>
+    <string name="dessert_msg_help">If left empty, a default message is used.</string>
+    <string name="dessert_default_msg">Dessert today: %1$s</string>
+    <string name="dessert_save">Save Settings</string>
+    <string name="dessert_saved">Dessert analyzer settings saved.</string>
+    <string name="dessert_reset">Reset to defaults</string>
 </resources>
