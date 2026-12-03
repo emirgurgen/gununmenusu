@@ -69,21 +69,20 @@ jobs:
             echo "::warning::KEYSTORE_BASE64 sırrı yok. APK geçici debug anahtarıyla imzalanacak; güncellemeler eski sürümün üstüne kurulamayabilir."
           fi
 
-      - name: APK ve AAB derle (imzalı)
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: >
-          gradle assembleRelease bundleRelease --no-daemon
-          -PappVersionName=${{ steps.version.outputs.name }}
-          -PappVersionCode=${{ steps.version.outputs.code }}
+     - name: APK derle (imzalı)
+  env:
+    KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+    KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+    KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+  run: >
+    gradle assembleRelease --no-daemon
+    -PappVersionName=${{ steps.version.outputs.name }}
+    -PappVersionCode=${{ steps.version.outputs.code }}
 
-      - name: Dosyaları adlandır
-        run: |
-          mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/Gunun-Menusu.apk
-          cp app/build/outputs/bundle/release/app-release.aab dist/Gunun-Menusu.aab
+      - name: APK dosyasını adlandır
+  run: |
+    mkdir -p dist
+    cp app/build/outputs/apk/release/app-release.apk dist/Gunun-Menusu.apk
 
       - name: Sürüm notlarını hazırla
         run: |
@@ -101,9 +100,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: GununMenusu
-          path: |
-            dist/Gunun-Menusu.apk
-            dist/Gunun-Menusu.aab
+          path: dist/Gunun-Menusu.apk
 
       - name: GitHub Release oluştur
         uses: softprops/action-gh-release@v2
