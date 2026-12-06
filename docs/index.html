@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8590c">
+  <meta name="author" content="Emir Gürgen">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Günün Menüsü"><meta property="og:title" content="Günün Menüsü – Menü cebinde"><meta property="og:description" content="Aylık yemekhane menünü bir kez yükle; sabah, öğle ve akşam menüsü bildirim olarak gelsin."><meta property="og:image" content="https://emirgurgen.github.io/gununmenusu/logo.png">
+  <meta name="description" content="Günün Menüsü ile aylık yemekhane menünü takip et; sabah, öğle ve akşam bildirimlerini kendin ayarla.">
+  <title>Günün Menüsü – Menü cebinde</title>
+  <link rel="icon" href="logo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--orange:#e8590c;--ink:#24211f;--muted:#706b66;--cream:#fffaf5;--line:#f0e5dc}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}a{color:inherit}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}.nav{height:78px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:18px}.brand img{width:42px;height:42px;border-radius:13px}.navlinks{display:flex;gap:25px;font-size:14px;color:var(--muted)}.navlinks a{text-decoration:none}.hero{padding:76px 0 88px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff0e6;color:#b9470b;padding:8px 13px;border-radius:99px;font-size:12px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:var(--orange)}h1{font-size:clamp(42px,6vw,68px);line-height:1.04;letter-spacing:-2.8px;margin:20px 0}.hero p{font-size:18px;line-height:1.7;color:var(--muted);max-width:550px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 20px;border-radius:13px;text-decoration:none;font-weight:700;font-size:14px}.primary{background:var(--orange);color:white;box-shadow:0 9px 22px #e8590c30}.secondary{background:white;border:1px solid var(--line)}.note{font-size:12px!important;margin-top:14px}.visual{display:flex;justify-content:center;position:relative}.app-card{width:min(330px,100%);background:white;border:1px solid var(--line);border-radius:30px;padding:24px;box-shadow:0 25px 70px #6b3b1b17;transform:rotate(2deg)}.app-head{display:flex;align-items:center;gap:12px;margin-bottom:24px}.app-head img{width:48px;height:48px;border-radius:15px}.app-head b{display:block}.app-head small{color:var(--muted)}.today{background:#fff4eb;border-radius:18px;padding:18px}.today small{color:var(--orange);font-weight:700}.today h3{margin:7px 0 12px;font-size:21px}.meal{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #f2dfd1;font-size:13px}.meal span{color:var(--muted)}.features{padding:76px 0;background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section-title{text-align:center;margin-bottom:38px}.section-title h2{font-size:34px;letter-spacing:-1px;margin:0 0 10px}.section-title p{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:19px;background:#fffdfa}.ico{width:43px;height:43px;border-radius:13px;background:#fff0e6;display:grid;place-items:center;font-size:21px}.card h3{font-size:17px;margin:17px 0 8px}.card p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}.how{padding:75px 0}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.step{display:flex;gap:14px}.num{flex:0 0 34px;height:34px;border-radius:11px;background:var(--orange);color:white;display:grid;place-items:center;font-weight:800}.step b{display:block;margin:4px 0 7px}.step p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}.privacy{background:#fff3e9;padding:36px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;gap:25px;margin-bottom:75px}.privacy h2{margin:0 0 8px}.privacy p{margin:0;color:var(--muted);line-height:1.6}.footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.footrow{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.footer a{margin-left:18px;text-decoration:none}.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:12px;color:var(--muted);margin-right:6px}
+    @media(max-width:760px){.navlinks{gap:13px;font-size:12px}.hero{grid-template-columns:1fr;padding:48px 0 65px;gap:38px}.visual{order:-1}.app-card{max-width:310px}.cards,.steps{grid-template-columns:1fr}.privacy{align-items:flex-start;flex-direction:column}h1{letter-spacing:-1.8px}}
+  </style>
+</head>
+<body>
+<header class="wrap nav"><a class="brand" href="index.html"><img src="logo.png" alt="Günün Menüsü logosu">Günün Menüsü</a><nav class="navlinks"><a href="#ozellikler">Özellikler</a><a href="#nasil">Nasıl çalışır?</a><a href="#hakkinda">Hakkında</a><a href="gizlilik.html">Gizlilik</a></nav></header>
+<main>
+<section class="wrap hero"><div><span class="eyebrow"><i class="dot"></i> Android için ücretsiz menü yardımcısı</span><h1>Bugünün menüsü,<br><span style="color:var(--orange)">hep elinin altında.</span></h1><p>Aylık yemekhane menünü bir kez yükle. Sabah, öğle ve akşam yemeklerini takip et; bildirim saatlerini kendine göre ayarla.</p><div class="actions"><a class="btn primary" id="apk-btn" href="https://github.com/emirgurgen/gununmenusu/releases/latest">↓ APK'yı indir</a><a class="btn secondary" href="https://github.com/emirgurgen/gununmenusu">Sürümler ↗</a></div><p class="note">Android 5.0 ve üzeri · Menüler cihazında saklanır · Ücretsiz</p><p class="note" style="margin-top:6px">Mağaza dışından kurulumda Android “bilinmeyen kaynak” uyarısı gösterebilir; bu normaldir. Uygulama reklam, izleme ve kişisel veri toplama içermez. <a href="gizlilik.html" style="color:var(--orange)">Gizlilik politikası</a></p></div>
+<div class="visual"><div class="app-card"><div class="app-head"><img src="logo.png" alt=""><div><b>Günün Menüsü</b><small>Bugün ne var?</small></div></div><div class="today"><small>BUGÜNÜN MENÜSÜ</small><h3>Afiyet olsun! 🍽️</h3><div class="meal"><b>☀ Sabah</b><span>Kahvaltı menüsü</span></div><div class="meal"><b>◉ Öğle</b><span>Öğle yemeği</span></div><div class="meal"><b>☾ Akşam</b><span>Akşam yemeği</span></div></div><p style="font-size:12px;color:#81766e;margin:17px 2px 0">Örnek görünüm · Menü içeriği yüklediğin dosyaya göre değişir.</p></div></div></section>
+<section class="features" id="ozellikler"><div class="wrap"><div class="section-title"><h2>Menü takibi artık daha kolay</h2><p>Günlük yemek planını kendi düzenine göre yönet.</p></div><div class="cards">
+<article class="card"><div class="ico">📄</div><h3>Menünü yükle</h3><p>Excel, ODS, Word tablosu ve CSV gibi desteklenen dosyalardan aylık menünü içe aktar.</p></article>
+<article class="card"><div class="ico">🔔</div><h3>Bildirimlerini ayarla</h3><p>Sabah, öğle ve akşam bildirimlerini ayrı ayrı aç; saatlerini kendin belirle.</p></article>
+<article class="card"><div class="ico">📅</div><h3>Aylık görünüm</h3><p>Ayın menülerini gün gün incele, geçmiş aylar arasında kolayca gezin.</p></article>
+<article class="card"><div class="ico">📱</div><h3>Ana ekran widget'ı</h3><p>Bugünün menüsünü telefonunun ana ekranında görüntüle.</p></article>
+<article class="card"><div class="ico">🌓</div><h3>Kişiselleştir</h3><p>Açık veya koyu tema, Türkçe veya İngilizce dil seçeneklerini kullan.</p></article>
+<article class="card"><div class="ico">🧡</div><h3>Öğle filtreleri</h3><p>Sevdiğin veya tercih etmediğin yemekler için özel bildirimler oluştur.</p></article>
+<article class="card"><div class="ico">🌅</div><h3>Yarının kahvaltısı</h3><p>İstersen her akşam, yarının kahvaltı menüsünü seçtiğin saatte bildirim olarak al.</p></article>
+<article class="card"><div class="ico">⬆️</div><h3>Güncelleme haberi</h3><p>Yeni sürüm çıkınca uygulama haber verir; tek dokunuşla indirme sayfasına gidersin.</p></article>
+<article class="card"><div class="ico">🛡️</div><h3>Reklamsız ve güvenli</h3><p>Reklam, izleme ve kişisel veri toplama yok.</p></article>
+</div></div></section>
+<section class="wrap how" id="nasil"><div class="section-title"><h2>Üç adımda hazır</h2><p>Kur, menünü ekle, bildirimlerini al.</p></div><div class="steps"><div class="step"><div class="num">1</div><div><b>Uygulamayı indir</b><p>APK dosyasını indirip Android cihazına kur.</p></div></div><div class="step"><div class="num">2</div><div><b>Aylık menünü seç</b><p>Desteklenen dosya biçimlerinden birini telefonundan yükle.</p></div></div><div class="step"><div class="num">3</div><div><b>Bildirimlerini düzenle</b><p>Öğünleri ve saatleri ayarla. Gerisini uygulama takip etsin.</p></div></div></div></section>
+<section class="wrap privacy" id="hakkinda" style="margin-bottom:28px"><div><h2>Emir Gürgen tarafından yapıldı.</h2><p>Günün Menüsü bağımsız bir projedir; geliştiricisi ve yayıncısı Emir Gürgen'dir. Soru, öneri ve sorun bildirimleri için GitHub sayfasını kullanabilirsin.</p></div><a class="btn secondary" href="https://github.com/emirgurgen/gununmenusu/issues">İletişim / Destek ↗</a></section>
+<section class="wrap privacy"><div><h2>Gizlilik önceliğimiz.</h2><p>Uygulama kişisel veri toplamaz. İnternet iznini yalnızca yeni sürüm olup olmadığını öğrenmek için kullanır; menülerin ve ayarların cihazında saklanır, bir sunucuya gönderilmez.</p></div><a class="btn secondary" href="gizlilik.html">Gizlilik politikasını oku ↗</a></section>
+</main>
+<footer class="footer"><div class="wrap footrow"><span>© 2026 Emir Gürgen · Günün Menüsü · Bağımsız bir Android projesi</span><span><a href="gizlilik.html">Gizlilik Politikası</a><a href="#hakkinda">Hakkında</a><a href="https://github.com/emirgurgen/gununmenusu/releases">Tüm sürümler</a><a href="https://github.com/emirgurgen/gununmenusu/issues">İletişim / Destek</a><a href="https://github.com/emirgurgen/gununmenusu">GitHub</a></span></div></footer>
+<script>
+/* En son sürümün APK dosyasını otomatik bulur; bulamazsa düğme sürüm sayfasına gider. */
+(function(){
+  var b=document.getElementById('apk-btn'); if(!b||!window.fetch) return;
+  fetch('https://api.github.com/repos/emirgurgen/gununmenusu/releases/latest',{headers:{'Accept':'application/vnd.github+json'}})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(!d||!d.assets) return;
+      for(var i=0;i<d.assets.length;i++){
+        if(/\.apk$/i.test(d.assets[i].name)){
+          b.href=d.assets[i].browser_download_url;
+          b.textContent='\u2193 APK\'yı indir ('+(d.tag_name||'')+')';
+          break;
+        }
+      }
+    }).catch(function(){});
+})();
+</script>
+</body></html>
